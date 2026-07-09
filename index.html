@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Investment Knowledge Base Portal</title>
+<link rel="canonical" href="https://joshuai-888.github.io/investment-kb-portal/">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1020">
+<meta name="application-name" content="Investment KB Portal">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Investment KB">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Investment Knowledge Base Portal">
+<meta property="og:description" content="Interactive investing study portal with concepts, formulas, glossary, analyst alpha playbook, and quizzes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joshuai-888.github.io/investment-kb-portal/">
+<meta property="og:image" content="https://joshuai-888.github.io/investment-kb-portal/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Investment Knowledge Base Portal">
+<meta name="twitter:description" content="Interactive investing study portal with concepts, formulas, glossary, analyst alpha playbook, and quizzes.">
+<meta name="twitter:image" content="https://joshuai-888.github.io/investment-kb-portal/assets/preview.png">
+
+<style>
+:root{
+  --bg:#0b1020;
+  --panel:#121a2f;
+  --panel2:#17213a;
+  --card:#151f36;
+  --text:#eef4ff;
+  --muted:#aab8d5;
+  --subtle:#6f7e9f;
+  --accent:#7dd3fc;
+  --accent2:#a7f3d0;
+  --warn:#facc15;
+  --danger:#fb7185;
+  --good:#86efac;
+  --line:rgba(255,255,255,.11);
+  --shadow:0 24px 70px rgba(0,0,0,.38);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(125,211,252,.20), transparent 34rem),
+    radial-gradient(circle at top right, rgba(167,243,208,.12), transparent 30rem),
+    linear-gradient(180deg,#08101f 0%,#0b1020 45%,#070b15 100%);
+  color:var(--text);
+  line-height:1.55;
+}
+a{color:var(--accent)}
+button,input,select{font:inherit}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+.sidebar{
+  position:sticky; top:0; height:100vh; overflow:auto;
+  padding:22px 18px; border-right:1px solid var(--line);
+  background:rgba(8,14,29,.78); backdrop-filter: blur(16px);
+}
+.brand{
+  display:flex; align-items:center; gap:12px; padding:10px 8px 18px;
+}
+.logo{
+  width:44px;height:44px;border-radius:15px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#06101f; display:grid; place-items:center; font-weight:900;
+  box-shadow:0 14px 35px rgba(125,211,252,.24);
+}
+.brand h1{font-size:18px;line-height:1.1;margin:0}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.nav{display:grid;gap:8px;margin:12px 0}
+.nav button{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;border:0;border-radius:15px;padding:12px 13px;
+  background:transparent;color:var(--muted);cursor:pointer;text-align:left;
+}
+.nav button:hover,.nav button.active{background:rgba(255,255,255,.08);color:var(--text)}
+.nav .pill{font-size:11px;color:#06101f;background:var(--accent2);border-radius:999px;padding:2px 8px;font-weight:800}
+.searchbox{position:relative;margin:16px 0}
+.searchbox input{
+  width:100%;border:1px solid var(--line);background:rgba(255,255,255,.06);
+  border-radius:15px;padding:12px 14px;color:var(--text);outline:none;
+}
+.searchbox input:focus{border-color:rgba(125,211,252,.65);box-shadow:0 0 0 4px rgba(125,211,252,.12)}
+.sidecard{
+  border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));
+}
+.sidecard b{display:block;margin-bottom:6px}
+.sidecard p{margin:0;color:var(--muted);font-size:13px}
+.main{padding:26px 34px 80px;max-width:1500px}
+.mobilebar{display:none}
+.section{display:none}
+.section.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{
+  border:1px solid var(--line);border-radius:30px;padding:30px;
+  background:linear-gradient(135deg,rgba(125,211,252,.16),rgba(167,243,208,.08) 42%,rgba(255,255,255,.05));
+  box-shadow:var(--shadow);
+}
+.hero h2{font-size:clamp(32px,5vw,62px);line-height:1;margin:0 0 14px;letter-spacing:-.05em}
+.hero p{max-width:900px;color:var(--muted);font-size:18px;margin:0 0 22px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line);border-radius:999px;padding:11px 16px;
+  background:rgba(255,255,255,.07);color:var(--text);cursor:pointer;
+}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06101f;font-weight:900;border:0}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{
+  border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));
+  box-shadow:0 16px 45px rgba(0,0,0,.18);
+}
+.card h3{margin:0 0 8px;font-size:21px;line-height:1.15}
+.card p{margin:8px 0;color:var(--muted)}
+.kpi{font-size:36px;font-weight:900;letter-spacing:-.04em}
+.kicker{color:var(--accent2);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.12em}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.tag{
+  border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted);font-size:12px;background:rgba(255,255,255,.05)
+}
+.toolbar{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  margin:22px 0 16px;
+}
+.toolbar-left,.toolbar-right{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.select,input.filter{
+  border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.06);
+  color:var(--text);padding:11px 12px;outline:none;min-height:44px;
+}
+option{background:#111827;color:white}
+.concept-card{cursor:pointer;transition:.15s ease}
+.concept-card:hover{border-color:rgba(125,211,252,.45);transform:translateY(-2px)}
+.concept-body{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.concept-card.open .concept-body{display:block}
+.quote{
+  border-left:4px solid var(--accent2);padding:10px 13px;margin:12px 0;
+  color:#d9fff0;background:rgba(167,243,208,.07);border-radius:0 12px 12px 0;
+}
+.formula{
+  display:block;padding:13px 14px;border-radius:15px;margin:12px 0;
+  background:#07111f;border:1px solid rgba(125,211,252,.22);
+  color:#e8fbff;font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  overflow:auto;white-space:nowrap;
+}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.detail{
+  border:1px solid var(--line);border-radius:16px;padding:13px;background:rgba(255,255,255,.045)
+}
+.detail b{display:block;color:var(--accent);margin-bottom:4px}
+.formula-card .inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.formula-card label{font-size:12px;color:var(--muted);display:grid;gap:4px}
+.formula-card input{width:100%;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.18);color:var(--text);padding:10px}
+.result{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;
+  border-radius:15px;padding:13px 14px;background:rgba(134,239,172,.09);border:1px solid rgba(134,239,172,.2)
+}
+.result strong{color:var(--good);font-size:18px}
+.glossary-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.term{min-height:132px}
+.term h3{color:var(--accent);font-size:18px}
+.quiz-shell{max-width:930px}
+.progressbar{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:16px 0}
+.progressbar div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}
+.answer{
+  display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;
+  padding:14px 16px;background:rgba(255,255,255,.055);color:var(--text);cursor:pointer;margin:10px 0;
+}
+.answer.correct{border-color:rgba(134,239,172,.75);background:rgba(134,239,172,.14)}
+.answer.wrong{border-color:rgba(251,113,133,.75);background:rgba(251,113,133,.12)}
+.feedback{display:none;border-radius:16px;padding:14px;margin-top:12px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.feedback.show{display:block}
+.path-step{display:grid;grid-template-columns:42px 1fr;gap:12px}
+.num{width:42px;height:42px;border-radius:14px;background:rgba(125,211,252,.14);display:grid;place-items:center;color:var(--accent);font-weight:900}
+.source-list{display:grid;gap:12px}
+.source-list a{word-break:break-word}
+.warning{
+  border:1px solid rgba(250,204,21,.28);background:rgba(250,204,21,.08);
+  border-radius:18px;padding:14px;color:#fff8d0;margin:16px 0;
+}
+.footer-note{color:var(--subtle);font-size:12px;margin-top:30px}
+.hidden{display:none!important}
+@media (max-width:1100px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .main{padding:18px 16px 90px}
+  .mobilebar{
+    display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;
+    background:rgba(8,14,29,.88);backdrop-filter:blur(18px);border:1px solid var(--line);
+    border-radius:22px;padding:8px;gap:6px;overflow:auto;box-shadow:var(--shadow)
+  }
+  .mobilebar button{min-width:88px;border:0;border-radius:15px;padding:10px;color:var(--muted);background:transparent}
+  .mobilebar button.active{background:rgba(255,255,255,.08);color:var(--text)}
+  .grid.three,.grid.four,.glossary-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .hero{padding:22px;border-radius:24px}
+  .grid.two,.grid.three,.grid.four,.glossary-list,.detail-grid{grid-template-columns:1fr}
+  .formula-card .inputs{grid-template-columns:1fr}
+  .toolbar{display:grid}
+  .toolbar-left,.toolbar-right{display:grid;grid-template-columns:1fr;align-items:stretch}
+  .select,input.filter{width:100%}
+}
+@media print{
+  body{background:white;color:#111}
+  .sidebar,.mobilebar,.toolbar,.hero-actions,.btn{display:none!important}
+  .app{display:block}
+  .main{padding:0}
+  .section{display:block}
+  .card,.hero{box-shadow:none;border:1px solid #ddd;background:white;color:#111;break-inside:avoid}
+  .card p{color:#333}
+}
+
+.formula-meta{display:grid;gap:10px;margin-top:12px}
+.formula-meta .detail ul{margin:8px 0 0 18px;color:var(--muted)}
+.formula-meta .detail li{margin:3px 0}
+.market-note{border-left:4px solid var(--accent);padding:12px 14px;background:rgba(125,211,252,.08);border-radius:14px;color:var(--muted)}
+.alpha-note{border-left:4px solid var(--accent2);padding:12px 14px;background:rgba(167,243,208,.08);border-radius:14px;color:var(--muted)}
+.playbook-step{display:grid;grid-template-columns:74px 1fr;gap:14px;align-items:start}
+.playbook-step .num{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06101f;font-weight:900;display:grid;place-items:center;font-size:20px}
+.playbook-step h3{margin:0 0 6px}
+.acronym-badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.06);color:var(--accent2);font-weight:800;font-size:12px;margin:4px 0 10px}
+
+
+.glossary-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.term{min-height:0;padding:0;overflow:hidden}
+.term details{height:100%}
+.term summary{list-style:none;cursor:pointer;padding:18px;display:grid;gap:8px}
+.term summary::-webkit-details-marker{display:none}
+.term-title-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.term-chevron{color:var(--accent2);font-weight:900;transition:.16s ease}
+.term details[open] .term-chevron{transform:rotate(90deg)}
+.term-body{border-top:1px solid var(--line);padding:16px 18px 18px;background:rgba(0,0,0,.12)}
+.term-body p{margin:8px 0;color:var(--muted)}
+.term-body b{color:var(--text)}
+.source-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid rgba(125,211,252,.28);background:rgba(125,211,252,.08);border-radius:999px;padding:5px 9px;font-size:12px;color:#dff8ff;text-decoration:none;margin-top:8px}
+.source-chip:hover{background:rgba(125,211,252,.16)}
+.source-quality{display:inline-block;border-radius:999px;padding:4px 8px;font-size:11px;color:#06101f;background:var(--accent2);font-weight:800;margin-top:8px}
+.category-filter{max-width:260px}
+.acronym-badge{border:1px solid rgba(167,243,208,.28);background:rgba(167,243,208,.08);color:#d9fff0;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:800}
+.glossary-help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.glossary-help .mini{border:1px solid var(--line);border-radius:16px;padding:13px;background:rgba(255,255,255,.045)}
+.glossary-help .mini b{display:block;color:var(--accent);margin-bottom:4px}
+@media (max-width:900px){.glossary-help{grid-template-columns:1fr}.glossary-list{grid-template-columns:1fr}.category-filter{max-width:none}}
+
+
+/* ------------------------------------------------------------------
+   Responsive hardening v2
+   Purpose: make the portal scale, wrap, and reorder across phones,
+   tablets, desktop screens, and orientation changes.
+------------------------------------------------------------------- */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  overflow-x:hidden;
+}
+.app,
+.main,
+.section,
+.hero,
+.card,
+.detail,
+.formula-card,
+.term,
+.term-body,
+.source-list,
+.quiz-shell{
+  min-width:0;
+}
+.main{
+  width:100%;
+  max-width:min(1500px,100%);
+  margin-inline:auto;
+  padding-inline:clamp(14px,2.4vw,34px);
+  padding-top:clamp(14px,2.2vw,26px);
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
+}
+img,svg,canvas,video,iframe{
+  max-width:100%;
+  height:auto;
+}
+a,
+p,
+li,
+h1,
+h2,
+h3,
+h4,
+.kicker,
+.tag,
+.pill,
+.source-chip,
+.term-body,
+.detail,
+.market-note,
+.alpha-note{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.hero{
+  padding:clamp(18px,3.2vw,30px);
+  border-radius:clamp(20px,3vw,30px);
+}
+.hero h2{
+  font-size:clamp(30px,7vw,62px);
+  line-height:.98;
+  max-width:16ch;
+}
+.hero p{
+  font-size:clamp(15px,2.2vw,18px);
+  max-width:72ch;
+}
+.hero-actions{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),max-content));
+  align-items:center;
+}
+.btn{
+  min-height:44px;
+  white-space:normal;
+  text-align:center;
+}
+.grid.two{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));
+}
+.grid.three{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));
+}
+.grid.four{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
+}
+.glossary-list{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important;
+  align-items:start;
+}
+.detail-grid,
+.formula-meta{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+}
+.formula-card .inputs{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));
+}
+.formula{
+  max-width:100%;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+  font-size:clamp(12px,1.9vw,14px);
+}
+.card{
+  padding:clamp(14px,2.2vw,18px);
+  border-radius:clamp(18px,2.5vw,var(--radius));
+}
+.card h3{
+  font-size:clamp(18px,3.6vw,21px);
+}
+.kpi{
+  font-size:clamp(28px,8vw,36px);
+}
+.toolbar{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+}
+.toolbar-left,
+.toolbar-right{
+  min-width:0;
+}
+.select,
+input.filter,
+.searchbox input,
+.formula-card input{
+  min-width:0;
+  max-width:100%;
+}
+.result{
+  flex-wrap:wrap;
+  align-items:flex-start;
+}
+.mobilebar{
+  padding-bottom:calc(8px + env(safe-area-inset-bottom));
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+}
+.mobilebar button{
+  scroll-snap-align:start;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.term summary{
+  padding:clamp(14px,2.6vw,18px);
+}
+.term-title-row{
+  min-width:0;
+}
+.source-chip{
+  max-width:100%;
+  white-space:normal;
+}
+
+@media (max-width:1100px){
+  .main{
+    padding-inline:clamp(12px,3vw,22px);
+  }
+  .hero h2{
+    max-width:none;
+  }
+}
+
+@media (max-width:820px){
+  .toolbar{
+    grid-template-columns:1fr;
+  }
+  .toolbar-left,
+  .toolbar-right{
+    display:grid;
+    grid-template-columns:1fr;
+    width:100%;
+  }
+  .hero-actions{
+    grid-template-columns:1fr;
+  }
+  .btn,
+  .select,
+  input.filter{
+    width:100%;
+  }
+  .path-step{
+    grid-template-columns:38px 1fr;
+  }
+  .num{
+    width:38px;
+    height:38px;
+  }
+}
+
+@media (max-width:520px){
+  .main{
+    padding-inline:12px;
+  }
+  .hero{
+    padding:18px;
+  }
+  .hero h2{
+    font-size:clamp(28px,10vw,42px);
+    letter-spacing:-.04em;
+  }
+  .card p,
+  .detail,
+  .market-note,
+  .alpha-note,
+  .term-body p{
+    font-size:14px;
+  }
+  .tags{
+    gap:5px;
+  }
+  .tag,
+  .acronym-badge,
+  .source-quality{
+    font-size:11px;
+  }
+  .playbook-step{
+    grid-template-columns:1fr;
+  }
+  .playbook-step .num{
+    width:46px;
+    height:46px;
+  }
+  .answer{
+    padding:13px;
+  }
+}
+
+@media (max-width:380px){
+  .main{
+    padding-inline:10px;
+  }
+  .mobilebar{
+    left:6px;
+    right:6px;
+    bottom:6px;
+    border-radius:18px;
+  }
+  .mobilebar button{
+    min-width:76px;
+    padding:9px 8px;
+    font-size:13px;
+  }
+  .hero h2{
+    font-size:30px;
+  }
+}
+
+/* Phone landscape: preserve vertical space by moving mobile nav to a side rail. */
+@media (max-width:940px) and (orientation:landscape) and (max-height:620px){
+  .main{
+    padding-right:calc(154px + env(safe-area-inset-right));
+    padding-bottom:18px;
+  }
+  .mobilebar{
+    left:auto;
+    right:8px;
+    top:8px;
+    bottom:8px;
+    width:138px;
+    flex-direction:column;
+    overflow-y:auto;
+    overflow-x:hidden;
+    border-radius:20px;
+    padding:8px;
+    padding-right:calc(8px + env(safe-area-inset-right));
+  }
+  .mobilebar button{
+    min-width:0;
+    width:100%;
+    text-align:left;
+    white-space:normal;
+  }
+  .hero{
+    padding:16px;
+  }
+  .hero h2{
+    font-size:clamp(28px,5vw,42px);
+    max-width:22ch;
+  }
+  .hero p{
+    margin-bottom:12px;
+  }
+  .grid.three,
+  .grid.four{
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+  }
+}
+
+/* Tablet portrait: keep two-column learning cards where there is room, stack controls. */
+@media (min-width:721px) and (max-width:1100px) and (orientation:portrait){
+  .grid.two,
+  .grid.three,
+  .glossary-list{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .grid.four{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">IK</div>
+      <div><h1>Investment Knowledge Base</h1><p>Books → concepts → numbers → tests</p></div>
+    </div>
+    <div class="searchbox"><input id="globalSearch" placeholder="Search concepts, formulas, glossary..."></div>
+    <nav class="nav" id="sideNav"></nav>
+    <div class="sidecard">
+      <b>Ruthless learning rule</b>
+      <p>If you cannot explain the idea, calculate it, and state when it fails, you do not own the concept yet.</p>
+    </div>
+    <div class="sidecard">
+      <b>Best starting path</b>
+      <p>Beginner: Graham → Malkiel → Bogle. Analyst: Bernstein → CAPM → Sharpe → credit. PM: liquidity → leverage → systemic risk.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="dashboard" class="section active"></section>
+    <section id="concepts" class="section"></section>
+    <section id="formulas" class="section"></section>
+    <section id="books" class="section"></section>
+    <section id="glossary" class="section"></section>
+    <section id="quiz" class="section"></section>
+    <section id="alpha" class="section"></section>
+    <section id="sources" class="section"></section>
+    <p class="footer-note">Educational tool only. Not investment, legal, tax, or financial advice. Built from the uploaded study guide and validated against external educational sources listed in the Sources section.</p>
+  </main>
+</div>
+<nav class="mobilebar" id="mobileNav"></nav>
+
+<script id="portal-data" type="application/json">{"concepts":[{"id":"investing-vs-speculation","title":"Investing vs Speculation","level":"Foundation","books":["The Intelligent Investor"],"quote":"Investment is most intelligent when it is most businesslike.","definition":"An investment is a purchase made after analysis, with a reasonable expectation of safety of principal and adequate return. Speculation is mainly a bet on price movement without enough analytical protection.","eli10":"Buying a lemonade stand after checking how much money it makes is investing. Buying it only because everyone else is excited is speculation.","why":"This is the first filter. It forces you to separate a businesslike decision from a story, trend, or dopamine trade.","how":"Ask: What do I own? What is it worth? What could permanently impair value? What return compensates me for the risk?","formula":"No formula, but use a decision test: Analysis + Safety + Adequate Return = Investment.","example":"A share trades at $70. You estimate conservative value at $100 after reviewing cash flows, debt, and downside. That can be an investment. If you buy because the chart is rising, it is speculation.","pitfall":"The trap is dressing speculation in analytical language after the decision has already been made.","relevance":"For an analyst or PM, every recommendation should explicitly say whether the thesis is value, quality, momentum, event-driven, or speculation."},{"id":"margin-of-safety","title":"Margin of Safety","level":"Foundation","books":["The Intelligent Investor"],"quote":"Margin of safety protects you from being wrong.","definition":"The cushion between estimated intrinsic value and the price paid.","eli10":"A toy is worth $10 and you buy it for $6. Even if you guessed wrong and it is only worth $8, you still have room.","why":"Valuation is imprecise. A margin of safety absorbs estimation error, bad luck, and temporary business weakness.","how":"Estimate conservative intrinsic value, compare it with market price, and require a discount large enough for the uncertainty.","formula":"Margin of Safety % = (Intrinsic Value − Market Price) ÷ Intrinsic Value × 100","example":"Intrinsic value = $100. Market price = $70. Margin = ($100 − $70) ÷ $100 = 30%.","pitfall":"A cheap price is not enough. If intrinsic value is falling faster than price, the margin may be fake.","relevance":"Use it to discipline entry price, downside cases, and position sizing. It is a governance rule, not just a valuation slogan."},{"id":"mr-market","title":"Mr. Market Mindset","level":"Foundation","books":["The Intelligent Investor"],"quote":"Market price is an offer, not an instruction.","definition":"A mental model that treats the market as an emotional business partner who offers you changing prices every day.","eli10":"A friend knocks every day offering to buy or sell your bike at a new price. You do not have to accept every offer.","why":"It stops you from confusing market volatility with truth. Price tells you what others will pay today, not necessarily what the asset is worth.","how":"Use market prices opportunistically: buy when price is below value, sell or avoid when price is above value.","formula":"Decision gap = Estimated Value − Market Price","example":"If value is $100 and today’s quote is $65, Mr. Market may be offering an opportunity. If the quote is $150, he may be overexcited.","pitfall":"The danger is assuming the market is wrong just because you disagree. Your valuation still has to be better than consensus.","relevance":"At institutional scale this supports valuation discipline during market stress and reduces forced emotional selling."},{"id":"random-walk","title":"Random Walk & Market Efficiency","level":"Foundation","books":["A Random Walk Down Wall Street"],"quote":"A random walk is one in which future steps cannot be predicted.","definition":"The idea that short-term price changes are difficult to forecast because markets quickly incorporate available information.","eli10":"Trying to predict tomorrow’s stock price from yesterday’s chart is like guessing tomorrow’s weather from footprints.","why":"It challenges the belief that simple patterns, tips, or recent performance are enough to beat the market.","how":"Assume the market is hard to beat. Demand a clear variant perception before claiming edge.","formula":"Active edge test: Expected excess return − fees − taxes − trading costs > 0","example":"A manager beats the index by 1% before fees but charges 1.2%. Net of cost, the client is worse off.","pitfall":"Market efficiency is not market perfection. Inefficiencies exist, but they are hard to exploit repeatedly after costs.","relevance":"Separates passive beta, factor exposure, and genuine active skill."},{"id":"indexing","title":"Low-Cost Indexing","level":"Foundation","books":["A Random Walk Down Wall Street","Bogle on Mutual Funds"],"quote":"The more you pay, the less you earn.","definition":"Owning a broad market index through a low-cost fund rather than trying to pick every winning security.","eli10":"Instead of guessing which student wins the race, you back the whole class at a tiny cost.","why":"Costs, turnover, taxes, and mistakes compound against investors. Indexing gives broad exposure without needing heroic prediction.","how":"Use broad, diversified, low-fee funds as the default unless there is a documented reason to pay for active management.","formula":"Net Return = Gross Return − Fees − Trading Costs − Tax Drag","example":"Gross return = 8%. Fees and trading costs = 1.1%. Net return = 6.9%. A 0.1% index fund keeps far more return.","pitfall":"Indexing is not risk-free. It still owns market drawdowns and valuation risk.","relevance":"For a PM, the question is not active vs passive ideology. It is: where is active fee justified by true skill or structural edge?"},{"id":"expense-ratio","title":"Expense Ratio & Cost Drag","level":"Foundation","books":["Bogle on Mutual Funds"],"quote":"Costs compound against you.","definition":"The annual fee charged by a fund as a percentage of assets.","eli10":"Fees are a backpack. Two runners may be equally fast, but the one carrying a backpack gets tired sooner.","why":"A fund with higher costs must outperform before the investor merely breaks even against a cheaper alternative.","how":"Compare fees in basis points and convert them into dollars to make the cost real.","formula":"Annual Cost = Assets × Expense Ratio","example":"$35B × 0.20% = $70M per year. That is not admin noise; it is return leakage.","pitfall":"Investors often ignore small percentages because they look harmless. At scale, basis points are brutal.","relevance":"For institutional capital, fee governance is alpha protection."},{"id":"compound-return","title":"Compounding and Compound Annual Growth Rate (CAGR)","level":"Foundation","books":["Bogle on Mutual Funds","The Intelligent Investor","Fooled by Randomness"],"quote":"The investor who survives has the chance to compound.","definition":"Compounding means returns earn returns on prior gains. Compound Annual Growth Rate (CAGR) is the smoothed annual growth rate over multiple years.","eli10":"A snowball rolling downhill picks up more snow. The bigger it gets, the faster it can grow.","why":"Most wealth creation comes from time, reinvestment, and avoiding permanent loss.","how":"Measure multi-year outcomes using CAGR, then check the path: drawdowns, volatility, and hidden tail risk.","formula":"CAGR = (Ending Value ÷ Beginning Value)^(1 ÷ Years) − 1","example":"$10,000 grows to $16,105 in 5 years. CAGR = (16,105 ÷ 10,000)^(1/5) − 1 = 10%.","pitfall":"Smooth CAGR can hide a terrifying path. A strategy can show good CAGR before a blow-up.","relevance":"Use CAGR only with drawdown, volatility, liquidity, and tail-risk checks. Alpha is durable compounding after risk, not a smooth-looking backtest."},{"id":"real-return","title":"Real Return","level":"Foundation","books":["Bogle on Mutual Funds","A Random Walk Down Wall Street"],"quote":"Nominal return is not purchasing-power return.","definition":"Return after accounting for inflation and, in real life, taxes.","eli10":"If your money grows but prices grow too, you may not be able to buy more stuff.","why":"The investor’s real objective is usually purchasing-power growth, not just a higher account number.","how":"Compare nominal return against inflation using the exact formula when possible.","formula":"Real Return = (1 + Nominal Return) ÷ (1 + Inflation) − 1","example":"Nominal return = 8%, inflation = 3%. Real return = 1.08 ÷ 1.03 − 1 = 4.85%.","pitfall":"High nominal returns during high inflation can feel good while real wealth barely moves.","relevance":"Useful for asset allocation, retirement modelling, and fixed-income analysis."},{"id":"valuation-multiples","title":"Price-to-Earnings Ratio (P/E) and Earnings Yield","level":"Foundation","books":["The Intelligent Investor"],"quote":"Price is what you pay; value is what you estimate.","definition":"Price-to-Earnings Ratio (P/E) is share price divided by Earnings Per Share (EPS). Earnings yield is EPS divided by price.","eli10":"If a snack machine earns $5 a year and costs $60, you are paying 12 years of earnings.","why":"Multiples provide a quick but incomplete valuation lens.","how":"Use P/E with quality, growth, cyclicality, margins, debt, and accounting risk.","formula":"P/E = Price ÷ EPS. Earnings Yield = EPS ÷ Price.","example":"Price = $60, EPS = $5. P/E = 12x. Earnings yield = 8.33%.","pitfall":"Low P/E can be a value trap if earnings are temporarily inflated or structurally declining.","relevance":"Analysts should decompose the multiple: growth, returns on capital, margin durability, leverage, and risk."},{"id":"portfolio-construction","title":"Portfolio Construction & Diversification","level":"Analyst","books":["Capital Ideas"],"quote":"Risk is a portfolio property.","definition":"Portfolio risk depends on how holdings interact, not only the standalone risk of each holding. Key notation: σ means volatility or standard deviation, ρ means correlation, and w means portfolio weight.","eli10":"A team is not safer just because it has many players. If everyone runs the same way, they can all fall together.","why":"True diversification reduces risk when assets do not move perfectly together.","how":"Estimate expected returns, volatilities, correlations, liquidity, and downside contribution.","formula":"σp² = wA²σA² + wB²σB² + 2wAwBσAσBρAB","example":"Two 20% volatility assets at 50/50 and zero correlation create portfolio volatility of 14.14%, not 20%.","pitfall":"Correlation is unstable. In crises, many correlations rise together.","relevance":"Portfolio construction is not a spreadsheet exercise; it is risk engineering under uncertainty."},{"id":"alpha-beta","title":"Alpha vs Beta","level":"Analyst","books":["Capital Ideas Evolving"],"quote":"Do not pay active fees for beta disguised as alpha.","definition":"Beta is market exposure. Alpha is return beyond what market exposure explains.","eli10":"If the tide lifts every boat, do not call one boat a genius for rising.","why":"It stops investors from overpaying for returns that came from market exposure rather than manager skill.","how":"Use benchmarks, factor models, risk-adjusted returns, and full-cycle evidence.","formula":"Alpha = Actual Return − [Rf + β × (Market Return − Rf)]","example":"Actual = 13%, Rf = 4%, market = 9%, beta = 1.3. Expected = 10.5%. Alpha = 2.5%.","pitfall":"Short track records can make luck look like skill.","relevance":"Manager selection, fee negotiation, and portfolio attribution all depend on alpha-beta separation."},{"id":"capm","title":"CAPM Expected Return","level":"Analyst","books":["Capital Ideas","Capital Ideas Evolving"],"quote":"Models are useful maps, not the territory.","definition":"A model estimating expected return as the risk-free rate plus beta times the market risk premium.","eli10":"If your boat rocks more than the ocean, you expect more reward for taking the bumpier ride.","why":"CAPM gives a disciplined baseline for required return and performance evaluation.","how":"Use it as a benchmark, then stress the assumptions: beta stability, market proxy, leverage, and short-sale constraints.","formula":"E(Ri) = Rf + βi × [E(Rm) − Rf]","example":"Rf = 4%, market return = 9%, beta = 1.3. Expected return = 4% + 1.3 × 5% = 10.5%.","pitfall":"CAPM is elegant but incomplete. It ignores many real-world frictions and factor risks.","relevance":"Useful for cost of equity, performance attribution, and active risk discipline."},{"id":"sharpe-ratio","title":"Sharpe Ratio","level":"Analyst","books":["Capital Ideas Evolving","Fooled by Randomness","The Black Swan"],"quote":"Smooth returns can hide blow-up exposure.","definition":"A risk-adjusted return metric: excess return per unit of volatility.","eli10":"It asks: how much extra reward did you get for each unit of bumpiness?","why":"It helps compare portfolios with different return and volatility profiles.","how":"Calculate excess return over the risk-free rate, then divide by volatility. Pair it with drawdown, skew, and tail-risk analysis.","formula":"Sharpe Ratio = (Portfolio Return − Risk-Free Rate) ÷ Portfolio Volatility","example":"Return = 10%, risk-free = 4%, volatility = 12%. Sharpe = 0.50.","pitfall":"Sharpe can be misleading for non-normal, illiquid, option-like, or short-volatility strategies.","relevance":"Use it, but do not worship it. A high Sharpe with hidden crash risk is a trap."},{"id":"credit-cycles","title":"Credit Cycles & Manias","level":"Crisis","books":["Manias, Panics, and Crashes"],"quote":"Credit plus euphoria plus leverage can turn opportunity into crisis.","definition":"A recurring pattern where easy credit fuels optimism, asset prices rise, leverage builds, confidence breaks, and distress spreads.","eli10":"Everyone blows up balloons. It feels fun until too many are too full. Then one pops and everyone panics.","why":"Many crises start with lending standards, not just asset prices.","how":"Track credit growth, underwriting quality, leverage, refinancing dependence, and fraud signals.","formula":"Fragility ≈ Leverage × Funding Mismatch × Confidence Dependence","example":"At 10x leverage, a 10% asset fall can wipe out equity.","pitfall":"People call it innovation during the boom and systemic risk after it breaks.","relevance":"A PM should have a liquidity waterfall and crisis governance plan before the panic."},{"id":"leverage","title":"Leverage","level":"Crisis","books":["When Genius Failed","Barbarians at the Gate","Too Big to Fail"],"quote":"Borrowed money magnifies returns and losses.","definition":"Using debt or derivatives to increase exposure beyond equity capital.","eli10":"A tall block tower looks impressive, but a small table shake can knock it down.","why":"Leverage turns small price changes into large equity outcomes and can force selling at the worst time.","how":"Measure assets/equity, gross and net exposure, collateral terms, refinancing risk, and liquidity under stress.","formula":"Leverage Ratio = Assets ÷ Equity","example":"Assets = $1B, equity = $50M. Leverage = 20x. A 5% asset fall wipes out equity.","pitfall":"Low volatility can invite more leverage right before volatility returns.","relevance":"For institutional portfolios, leverage must be tracked at fund, manager, counterparty, derivative, and look-through level."},{"id":"liquidity","title":"Liquidity Risk","level":"Crisis","books":["Too Big to Fail","A Colossal Failure of Common Sense"],"quote":"Liquidity is oxygen.","definition":"The ability to sell assets or obtain funding without severe price impact or operational delay.","eli10":"A shop may own expensive toys but still close if it has no cash to pay rent today.","why":"A firm can fail because funding disappears even before accounting insolvency is obvious.","how":"Stress-test saleability, redemption pressure, collateral calls, funding maturities, and buyer capacity.","formula":"Liquidity Gap = Cash Needed Under Stress − Cash/Committed Liquidity Available","example":"A derivative book requires $40M extra collateral after margin rises from 10% to 18% on $500M exposure.","pitfall":"Liquidity looks abundant until everyone wants it at the same time.","relevance":"This is central for funds with illiquid assets, derivatives, leverage, or redemption promises."},{"id":"randomness","title":"Luck vs Skill & Survivorship Bias","level":"Behaviour","books":["Fooled by Randomness"],"quote":"Do not confuse luck with skill.","definition":"The tendency to attribute good outcomes to skill even when randomness, hidden risk, or survivorship explains them.","eli10":"If someone flips heads five times, that does not make them a coin genius.","why":"Markets produce winners by chance. Some strategies look brilliant until the environment changes.","how":"Look at base rates, full-cycle records, process quality, risk taken, drawdowns, and hidden exposures.","formula":"Observed Return = Skill + Risk Exposure + Luck + Noise","example":"A strategy has 99% chance of +1% and 1% chance of −80%. It may look smooth for years before one wipeout.","pitfall":"The graveyard of failed funds is usually missing from performance databases.","relevance":"Manager due diligence must separate repeatable process from lucky regime exposure."},{"id":"black-swan","title":"Black Swans, Fat Tails & Robustness","level":"Behaviour","books":["The Black Swan"],"quote":"Avoid being destroyed by what you failed to predict.","definition":"Rare, high-impact events outside normal expectations, often rationalised after the fact.","eli10":"A turkey is fed every day and thinks humans are friendly. Then Thanksgiving arrives.","why":"Forecasting extreme events is hard. Robustness matters more than pretending you can predict every shock.","how":"Stress beyond normal scenarios: correlations go to one, liquidity disappears, funding is pulled, volatility spikes.","formula":"Survival Rule: Cap downside + preserve optionality + avoid forced selling","example":"A barbell portfolio puts 90% in safe assets and 10% in capped-risk convex bets. If the risky sleeve fails, survival remains.","pitfall":"Normal distribution assumptions can understate the probability and severity of extreme outcomes.","relevance":"Institutional design should favour resilience, liquidity buffers, counterparty diversification, and no single point of failure."},{"id":"incentives","title":"Wall Street Incentives","level":"Market Structure","books":["Liar’s Poker","The Big Short"],"quote":"Follow the incentives.","definition":"The compensation, sales, and organisational structures that shape financial behaviour.","eli10":"Before buying candy, ask whether the seller gets a prize for selling you the biggest bag.","why":"Bad incentives can manufacture complexity, mis-sell risk, and reward short-term revenue over long-term survival.","how":"Ask who earns fees, who keeps the risk, who rates the product, and who loses if assumptions fail.","formula":"Risk Behaviour = Payoff Upside − Personal Downside","example":"If originators sell loans immediately and keep little risk, underwriting discipline may weaken.","pitfall":"A product can be legal, popular, and still badly aligned for the end investor.","relevance":"Investment committees should review incentive alignment alongside valuation and risk."},{"id":"structured-credit","title":"Structured Credit & Tranching","level":"Market Structure","books":["The Big Short","A Colossal Failure of Common Sense"],"quote":"Complexity can hide, multiply, and misprice risk.","definition":"Pooling loans or securities and slicing cash flows into tranches with different risk levels.","eli10":"A bank wraps weak loans in shiny paper. The shiny paper does not make the loans safer.","why":"Structures can transform appearance without eliminating underlying risk. Correlation assumptions are critical.","how":"Analyze collateral quality, waterfall, triggers, ratings assumptions, correlation, liquidity, and who holds residual risk.","formula":"Expected Loss = PD × LGD × EAD, but tranche loss depends on correlation and waterfall.","example":"A BBB mortgage bond can be repackaged into a CDO tranche structure that appears safer than the underlying collateral.","pitfall":"Diversification is fake if all loans fail under the same macro assumption.","relevance":"Essential for credit analysts, risk teams, and PMs exposed to securitised products or private credit."},{"id":"cds","title":"Credit Default Swaps","level":"Market Structure","books":["The Big Short"],"quote":"Insurance can be mispriced when the risk is misunderstood.","definition":"A derivative contract where the buyer pays a premium and receives protection if a reference borrower or security defaults.","eli10":"You pay a yearly fee so someone pays you if a specific house burns down.","why":"CDS can hedge credit risk or create synthetic exposure without owning the bond.","how":"Compare premium cost against default probability, recovery, counterparty risk, and liquidity.","formula":"Default Payout ≈ Notional × (1 − Recovery Rate)","example":"Notional $100M, premium 2%, five years, recovery 40%. Premiums = $10M. Payout = $60M. Approx profit before timing/counterparty effects = $50M.","pitfall":"The hedge is only as strong as the counterparty and contract terms.","relevance":"CDS magnifies the importance of counterparty mapping and collateral governance."},{"id":"lbo","title":"Leveraged Buyouts","level":"Corporate Finance","books":["Barbarians at the Gate"],"quote":"Debt can improve discipline or create fragility.","definition":"Buying a company using a large amount of borrowed money, with equity returns driven by cash flow, debt paydown, growth, and exit valuation.","eli10":"You buy a bike mostly with borrowed money. If you cannot earn enough to repay the loan, you lose the bike.","why":"Leverage can increase equity returns if the business survives, but increases refinancing and downside risk.","how":"Model purchase price, debt capacity, EBITDA, cash conversion, interest coverage, debt paydown, exit multiple, and downside case.","formula":"Equity Value at Exit = Exit Enterprise Value − Net Debt at Exit","example":"Buy EV = $1B with $700M debt and $300M equity. Sell for $1.3B with $500M debt. Exit equity = $800M. Multiple = 2.67x.","pitfall":"Exit multiple assumptions often rescue weak models. Stress them hard.","relevance":"Useful for private equity, credit, high-yield, and capital structure analysis."},{"id":"systemic-risk","title":"Systemic Risk & Counterparty Chains","level":"Crisis","books":["Too Big to Fail","When Genius Failed"],"quote":"Financial systems fail through networks, not isolated balance sheets.","definition":"The risk that distress spreads across institutions through funding, derivatives, collateral, confidence, and forced selling.","eli10":"Children holding hands can pull each other down when one falls.","why":"Your portfolio can be hurt by exposures you do not directly own if counterparties and funding channels fail.","how":"Map custodians, brokers, derivative counterparties, cash vehicles, collateral mobility, and securities lending.","formula":"Systemic Exposure = Direct Exposure + Counterparty Exposure + Funding Dependency + Correlation Under Stress","example":"One broker failure can affect margin, collateral, execution, and liquidity across many funds.","pitfall":"Counterparty risk is usually underestimated when markets are calm.","relevance":"A $35B portfolio needs independent risk aggregation and crisis playbooks."},{"id":"analyst-alpha-system","title":"Analyst Alpha Operating System","level":"Analyst","books":["Capital Ideas Evolving","The Intelligent Investor","Fooled by Randomness","The Big Short"],"quote":"Separate market exposure from true manager skill.","definition":"A disciplined workflow for turning concepts, formulas, and book lessons into investable edge: identify variant perception, quantify valuation impact, adjust for risk, size the position, and monitor disconfirming evidence.","eli10":"Do not just say “I think this is good.” Say what everyone else is missing, how much it is worth, what could prove you wrong, and how much you can lose.","why":"Alpha is not knowledge. Alpha is knowledge converted into a mispriced, risk-controlled, implementable decision.","how":"Use P/E and earnings yield to spot valuation tension; use CAPM and beta to strip out market exposure; use margin of safety for entry discipline; use credit, leverage, liquidity and correlation checks to avoid false alpha.","formula":"Potential Alpha = Variant Perception Value − Transaction Costs − Fees − Risk/Model Error Buffer","example":"If your base-case value is $115, downside value is $80, market price is $95, and transaction cost is 1%, the position only deserves capital if the upside/downside and probability-weighted return clear the portfolio hurdle.","pitfall":"The common analyst failure is mistaking information, complexity, or confidence for edge. If the market already knows it, it is not alpha.","relevance":"This converts the portal from education into investment process: thesis, numbers, risk, sizing, evidence, and review."}],"formulas":[{"id":"total-return","title":"Total Return","category":"Return","formula":"Total Return = (Ending Value − Beginning Value + Income) ÷ Beginning Value × 100","inputs":[["begin","Beginning value / starting market price",743.21],["end","Ending value / latest market price",745.4],["income","Income received, e.g. dividend or coupon",0]],"result":"0.29%","explain":"Full concept: total return. It combines price movement and income. Price-only return is incomplete because dividends, coupons, and distributions are part of the investor outcome.","acronym":"None. Sometimes written as TR.","variables":["Beginning Value = original price or portfolio value","Ending Value = later price or portfolio value","Income = dividends, coupons, or distributions received during the period"],"marketExample":"Market snapshot: SPY opened at $743.21 and was $745.40 at the captured quote. With no intraday income, total return = (745.40 − 743.21) ÷ 743.21 = 0.29%.","beforeAfter":"Before: price-return only can understate performance when income is material. After: total return lets you compare equities, bonds, funds, and managers on the same investor-outcome basis.","alphaUse":"An analyst uses total return to avoid false comparisons. A high-dividend stock with flat price may still outperform a price-only screen. Conversely, a stock with price momentum but no income may be less attractive after risk and taxes."},{"id":"cagr","title":"Compound Annual Growth Rate (CAGR)","category":"Return","formula":"CAGR = (Ending Value ÷ Beginning Value)^(1 ÷ Years) − 1","inputs":[["begin","Beginning value",100],["end","Ending value",745.4],["years","Years",10]],"result":"22.25%","explain":"CAGR means Compound Annual Growth Rate. It converts a multi-period return into a smoothed annual rate. It is useful, but dangerous if used without drawdown, volatility, and liquidity context.","acronym":"CAGR = Compound Annual Growth Rate.","variables":["Beginning Value = starting investment value","Ending Value = final investment value","Years = number of years held"],"marketExample":"Market-style example: if an index-like exposure rose from 100.00 to the current SPY quote of $745.40 over 10 years, CAGR = (745.40 ÷ 100)^(1 ÷ 10) − 1 = 22.25%. This is illustrative because SPY is an ETF price, not a total-return index.","beforeAfter":"Before: total return over 10 years looks large but is hard to compare. After: CAGR converts the journey into an annualized number, but hides sequence risk and crashes along the way.","alphaUse":"Use CAGR for long-horizon comparison, then attack it. Ask: was the return earned through skill, beta, leverage, factor exposure, or one lucky regime? Alpha comes from identifying durable compounding that the market misprices, not from admiring a smooth historical number."},{"id":"real-return","title":"Real Return","category":"Return","formula":"Real Return = (1 + Nominal Return) ÷ (1 + Inflation Rate) − 1","inputs":[["nominal","Nominal return %",8.0],["inflation","Inflation %",3.0]],"result":"4.85%","explain":"Real return is the return after inflation. Nominal return tells you account growth; real return tells you purchasing-power growth.","acronym":"None. Related acronyms: CPI = Consumer Price Index; PCE = Personal Consumption Expenditures.","variables":["Nominal Return = return before inflation adjustment","Inflation Rate = price-level increase over the same period"],"marketExample":"Using an 8.00% nominal return and 3.00% inflation, real return = 1.08 ÷ 1.03 − 1 = 4.85%. The rough shortcut, 8% − 3% = 5%, is close but not exact.","beforeAfter":"Before inflation: 8.00% looks strong. After inflation: purchasing-power growth is only 4.85%.","alphaUse":"For alpha work, real return forces you to compare earnings yield, bond yield, and growth against inflation. A nominally attractive asset can be unattractive if inflation erodes the real cash flow."},{"id":"pe","title":"Price-to-Earnings Ratio (P/E)","category":"Valuation","formula":"P/E = Share Price ÷ Earnings Per Share (EPS)","inputs":[["price","Share price",313.39],["eps","Earnings per share (EPS)",8.26]],"result":"37.94x","explain":"P/E tells you how much investors are paying for each dollar of current earnings. It is a quick valuation lens, not a complete valuation model.","acronym":"P/E = Price-to-Earnings. EPS = Earnings Per Share.","variables":["Share Price = latest equity market price","EPS = earnings per share"],"marketExample":"Market snapshot: Apple price $313.39; EPS $8.26. P/E = 313.39 ÷ 8.26 = 37.94x.","beforeAfter":"Before: a share price alone tells you nothing about valuation. After: P/E shows how much earnings power the market is capitalising, but you still need growth, margin, balance-sheet and accounting quality analysis.","alphaUse":"An analyst can drive alpha by finding where the market has misjudged the durability or cyclicality of earnings. A low P/E can be a trap; a high P/E can be justified if future cash flows are underappreciated."},{"id":"earnings-yield","title":"Earnings Yield","category":"Valuation","formula":"Earnings Yield = Earnings Per Share (EPS) ÷ Share Price × 100","inputs":[["eps","Earnings per share (EPS)",8.26],["price","Share price",313.39]],"result":"2.64%","explain":"Earnings yield is the inverse of P/E. It converts valuation into a yield-like number that can be compared with bond yields and required return.","acronym":"EY is sometimes used for Earnings Yield. EPS = Earnings Per Share.","variables":["EPS = earnings per share","Share Price = latest equity market price"],"marketExample":"Apple earnings yield = 8.26 ÷ 313.39 = 2.64%. The 10-year U.S. Treasury yield used in this portal snapshot is about 4.58%, so Apple’s current earnings yield is lower by roughly 1.94 percentage points.","beforeAfter":"Before: P/E says 37.94x. After: earnings yield says 2.64%, which makes the valuation tension clearer against rates.","alphaUse":"Use earnings yield to pressure-test whether you are being paid enough versus cash, bonds, and alternatives. Alpha comes when the market over- or under-estimates future earnings growth, reinvestment returns, or risk."},{"id":"margin-safety","title":"Margin of Safety (MOS)","category":"Valuation","formula":"Margin of Safety % = (Intrinsic Value − Market Price) ÷ Intrinsic Value × 100","inputs":[["value","Estimated intrinsic value",380],["price","Market price",313.39]],"result":"17.53%","explain":"Margin of safety is the discount between your conservative estimate of value and the market price. It protects against being wrong.","acronym":"MOS = Margin of Safety.","variables":["Intrinsic Value = analyst estimate of economic value","Market Price = current price available in the market"],"marketExample":"Illustrative valuation: if an analyst estimates Apple intrinsic value at $380.00 and market price is $313.39, MOS = (380.00 − 313.39) ÷ 380.00 = 17.53%.","beforeAfter":"Before: a stock can look exciting because the story is strong. After: the margin-of-safety calculation tells you whether the story is already too expensive.","alphaUse":"This is the analyst’s entry discipline. Alpha is not only finding good companies; it is buying them when the price embeds overly pessimistic assumptions or selling/avoiding them when optimism is overcapitalised."},{"id":"bond-price","title":"Bond Price / Present Value (PV)","category":"Fixed Income","formula":"Bond Price = Σ(Coupon ÷ (1 + Yield)^t) + Face Value ÷ (1 + Yield)^n","inputs":[["face","Face value",1000],["couponRate","Coupon rate %",4.0],["yieldRate","Yield to maturity %",4.58],["years","Years to maturity",10]],"result":"$954.29","explain":"A bond price is the present value of coupons plus principal. When market yields rise above the coupon, the price usually falls below par.","acronym":"PV = Present Value. YTM = Yield to Maturity.","variables":["Face Value = principal repaid at maturity","Coupon = annual interest payment","Yield / YTM = market required return","t = each year","n = maturity in years"],"marketExample":"Using a 10-year bond with $1,000 face value and 4.00% coupon, if required yield is 4.58%, price ≈ $954.29.","beforeAfter":"Before: at a 4.00% yield, a 4.00% coupon bond is worth about $1,000. After: if yield rises to 4.58%, the price falls to about $954.29. Rate moves hit price immediately.","alphaUse":"Fixed-income alpha can come from judging duration, curve, credit spread, liquidity premium, and convexity better than the market. Do not say “bond is safe” without asking what happens if yields move."},{"id":"expected-loss","title":"Expected Credit Loss (ECL)","category":"Credit","formula":"Expected Credit Loss = Probability of Default (PD) × Loss Given Default (LGD) × Exposure at Default (EAD)","inputs":[["ead","Exposure at default (EAD)",10000000],["pd","Probability of default (PD) %",4],["lgd","Loss given default (LGD) %",40]],"result":"$160,000.00","explain":"Expected credit loss estimates average loss from default risk. It is a starting point, not a full credit-risk model.","acronym":"ECL = Expected Credit Loss. PD = Probability of Default. LGD = Loss Given Default. EAD = Exposure at Default.","variables":["PD = probability borrower defaults","LGD = percentage lost if default happens after recovery","EAD = amount exposed when default happens"],"marketExample":"Example: a $10m credit exposure with 4.00% PD and 40.00% LGD has ECL = $10m × 4.00% × 40.00% = $160,000.","beforeAfter":"Before: nominal yield may look attractive. After: subtract expected credit loss, then test stress loss, liquidity, correlation, and refinancing risk.","alphaUse":"Credit alpha comes from underwriting PD, LGD, covenants, collateral, and cycle risk better than spreads imply. The trap is earning a little extra yield while selling disaster insurance unknowingly."},{"id":"leverage","title":"Leverage Ratio","category":"Risk","formula":"Leverage = Assets ÷ Equity","inputs":[["assets","Assets",1000000000],["equity","Equity",50000000],["assetLoss","Asset value loss %",5]],"result":"20.00x leverage; equity loss = 100.00%","explain":"Leverage uses borrowed money to increase exposure. It magnifies both gains and losses.","acronym":"No single acronym here. Assets/Equity leverage is often written as A/E.","variables":["Assets = total exposure","Equity = capital funded by owners/investors","Asset Loss % = decline in asset value"],"marketExample":"Example: $1.0bn assets funded by $50m equity is 20x leverage. A 5.00% asset loss equals $50m, wiping out the equity.","beforeAfter":"Before leverage: a 5% asset move is uncomfortable. After 20x leverage: the same 5% move can be fatal.","alphaUse":"An analyst must separate skill from leverage. If excess return disappears after normalising leverage, there may be no alpha—just balance-sheet risk."},{"id":"portfolio-return","title":"Portfolio Expected Return","category":"Portfolio","formula":"E(Rp) = Σ wi × E(Ri)","inputs":[["wA","Weight A %",60],["rA","Expected return A %",8.5],["wB","Weight B %",40],["rB","Expected return B %",4.58]],"result":"6.93%","explain":"Portfolio expected return is the weighted average of expected returns across holdings.","acronym":"E(Rp) = Expected Return of the Portfolio.","variables":["E(Rp) = expected portfolio return","wi = weight of asset i","E(Ri) = expected return of asset i"],"marketExample":"Illustrative 60/40: 60% equity expected return at 8.50% and 40% bond yield proxy at 4.58% gives E(Rp) = 60%×8.50% + 40%×4.58% = 6.93%.","beforeAfter":"Before: individual asset forecasts are isolated guesses. After: the weighted portfolio view shows what the whole fund is actually underwriting.","alphaUse":"Alpha work starts by separating expected market return from active bets. A thesis must improve the portfolio, not just look good as a standalone stock story."},{"id":"two-asset-vol","title":"Two-Asset Portfolio Volatility","category":"Portfolio","formula":"σp² = wA²σA² + wB²σB² + 2wAwBσAσBρAB","inputs":[["wA","Weight A %",60],["volA","Volatility A %",18],["wB","Weight B %",40],["volB","Volatility B %",6],["corr","Correlation ρ",0.15]],"result":"11.41%","explain":"Portfolio volatility depends on weights, each asset’s volatility, and how assets move together. Diversification is mathematical, not decorative.","acronym":"σ = Standard Deviation / Volatility. ρ = Correlation.","variables":["σp = portfolio volatility","wA/wB = asset weights","σA/σB = asset volatilities","ρAB = correlation between assets A and B"],"marketExample":"Illustrative equity/bond pair: 60% equity at 18% volatility, 40% bond at 6% volatility, correlation 0.15 gives portfolio volatility of 11.41%.","beforeAfter":"Before: if correlation is 0.15, portfolio volatility is about 11.41%. After: if stress correlation jumps to 0.80, volatility rises to about 12.80%. That is the crisis lesson: correlations are unstable.","alphaUse":"Analysts create alpha by finding exposures that improve return per unit of risk, especially when the market misprices correlation, factor crowding, or diversification benefits."},{"id":"capm","title":"Capital Asset Pricing Model (CAPM) Expected Return","category":"Portfolio","formula":"E(Ri) = Rf + βi × (E(Rm) − Rf)","inputs":[["rf","Risk-free rate (Rf) %",4.58],["market","Expected market return E(Rm) %",8.5],["beta","Beta β",1.2]],"result":"9.28%","explain":"CAPM estimates required return based on risk-free rate plus beta-adjusted market risk premium.","acronym":"CAPM = Capital Asset Pricing Model. Rf = Risk-Free Rate. Rm = Market Return. β = Beta.","variables":["E(Ri) = expected return of investment i","Rf = risk-free rate","βi = beta to market","E(Rm) = expected market return"],"marketExample":"Using Rf = 4.58%, expected market return = 8.50%, and β = 1.20, required return = 4.58% + 1.20 × (8.50% − 4.58%) = 9.28%.","beforeAfter":"Before: a stock returning 10% sounds good. After: if its beta-adjusted required return is 9.28%, only the excess above that hurdle is potential alpha.","alphaUse":"CAPM is a humility tool. It prevents paying active fees for market beta. Alpha is whatever remains after adjusting for risk exposure, not whatever return sounds impressive."},{"id":"alpha","title":"Alpha (α)","category":"Portfolio","formula":"Alpha = Actual Return − Expected Return","inputs":[["actual","Actual return %",11],["rf","Risk-free rate (Rf) %",4.58],["market","Expected market return E(Rm) %",8.5],["beta","Beta β",1.2]],"result":"1.72%","explain":"Alpha is excess return after adjusting for the return explained by beta or other systematic exposures.","acronym":"Alpha = α. It means return unexplained by market/factor exposure.","variables":["Actual Return = realised or forecast return","Expected Return = return required by CAPM or a factor model"],"marketExample":"If actual return is 11.00% and CAPM required return is 9.28%, alpha = 1.72%.","beforeAfter":"Before risk adjustment: 11% looks excellent. After risk adjustment: only 1.72% is potential alpha. The rest may be compensation for risk.","alphaUse":"This is the analyst’s scoreboard. To drive alpha, identify a variant perception, prove it is not already priced, size it with downside discipline, and monitor whether the thesis is playing out."},{"id":"sharpe","title":"Sharpe Ratio","category":"Risk","formula":"Sharpe Ratio = (Portfolio Return − Risk-Free Rate) ÷ Portfolio Volatility","inputs":[["ret","Portfolio return %",8.5],["rf","Risk-free rate %",4.58],["vol","Volatility %",18]],"result":"0.22","explain":"Sharpe Ratio measures excess return per unit of volatility. It is helpful, but can be misleading when returns are skewed, illiquid, smoothed, or exposed to rare crashes.","acronym":"Often written as SR. σ = standard deviation / volatility.","variables":["Portfolio Return = realised or expected return","Risk-Free Rate = return on a low-risk benchmark","Volatility = standard deviation of returns"],"marketExample":"If expected equity return is 8.50%, risk-free rate is 4.58%, and volatility is 18.00%, Sharpe = (8.50 − 4.58) ÷ 18.00 = 0.22.","beforeAfter":"Before: return alone says nothing about risk. After: Sharpe forces a risk-adjusted comparison. Then you must still check tail risk.","alphaUse":"Use Sharpe to compare strategies, but do not let it seduce you. Many blow-up strategies show attractive Sharpe until the hidden tail arrives."},{"id":"cost-drag","title":"Mutual Fund / Mandate Cost Drag","category":"Cost","formula":"Annual Cost = Assets Under Management (AUM) × Expense Ratio","inputs":[["assets","Assets under management (AUM)",35000000000],["fee","Expense ratio / fee %",0.2]],"result":"$70,000,000.00","explain":"Cost drag is the annual return leakage from fees and expenses. It compounds against investors.","acronym":"AUM = Assets Under Management. bps = basis points; 1 bp = 0.01%.","variables":["AUM = assets managed","Expense Ratio / Fee = annual percentage cost"],"marketExample":"Institutional-scale example: $35bn × 0.20% = $70m per year. At scale, a few basis points are not rounding error.","beforeAfter":"Before: 0.20% sounds tiny. After converting it to dollars: $70m per year must be earned before clients are better off.","alphaUse":"Fee discipline is alpha protection. Analysts should ask whether the expected active return survives management fees, trading costs, taxes, market impact, and capacity limits."},{"id":"bid-ask","title":"Bid-Ask Spread","category":"Trading","formula":"Spread % = (Ask − Bid) ÷ Mid-Price × 100","inputs":[["bid","Bid price",99.5],["ask","Ask / offer price",100.0]],"result":"0.50%","explain":"The bid-ask spread is an implicit trading cost. It is the gap between what buyers pay and sellers receive.","acronym":"Bid = buyer’s price. Ask/Offer = seller’s price.","variables":["Bid = highest price buyer is willing to pay","Ask = lowest price seller is willing to accept","Mid-Price = average of bid and ask"],"marketExample":"If bid is 99.50 and ask is 100.00, mid-price is 99.75 and spread is 0.50 ÷ 99.75 = 0.50%.","beforeAfter":"Before: no explicit commission may appear. After: the spread still creates a real round-trip cost.","alphaUse":"Execution alpha matters. A thesis can be right and still lose value if implementation cost, liquidity, and market impact are ignored."},{"id":"cds","title":"Credit Default Swap (CDS) Payoff","category":"Credit","formula":"Approximate CDS Profit = Notional × (1 − Recovery Rate) − Premiums Paid","inputs":[["notional","Notional amount",100000000],["premium","Annual premium %",2],["years","Years premiums paid",5],["recovery","Recovery rate %",40]],"result":"$50,000,000.00","explain":"A CDS is credit insurance. The buyer pays premiums and receives protection if a defined credit event occurs.","acronym":"CDS = Credit Default Swap.","variables":["Notional = reference amount protected","Premium = annual cost of protection","Recovery Rate = value recovered after default"],"marketExample":"Example: $100m notional, 2.00% annual premium for 5 years, 40.00% recovery. Payout ≈ $60m; premiums = $10m; approximate profit = $50m.","beforeAfter":"Before default: CDS buyer pays steady premiums. After default: payoff can be large if recovery is low.","alphaUse":"CDS alpha comes from identifying mispriced credit deterioration or cheap convex protection. The danger is basis risk, documentation risk, liquidity, and timing."},{"id":"lbo","title":"Leveraged Buyout (LBO) Equity Return / Internal Rate of Return (IRR)","category":"Corporate Finance","formula":"Equity Multiple = Exit Equity Value ÷ Entry Equity Value; IRR = Equity Multiple^(1 ÷ Years) − 1","inputs":[["entryEV","Entry enterprise value (EV)",1000000000],["entryDebt","Entry debt",700000000],["exitEV","Exit enterprise value (EV)",1300000000],["exitDebt","Exit debt",500000000],["years","Years held",5]],"result":"2.67x; IRR = 21.67%","explain":"An LBO uses debt to buy a business. Equity return depends on entry price, debt paydown, cash generation, and exit value.","acronym":"LBO = Leveraged Buyout. IRR = Internal Rate of Return. EV = Enterprise Value.","variables":["EV = value of business before debt/equity split","Entry Equity = Entry EV − Entry Debt","Exit Equity = Exit EV − Exit Debt","IRR = annualized investment return"],"marketExample":"Example: buy at $1.0bn EV with $700m debt and $300m equity. Sell at $1.3bn EV with $500m debt. Exit equity = $800m; equity multiple = 2.67x; 5-year IRR ≈ 21.67%.","beforeAfter":"Before: business value increased 30%. After leverage and debt paydown: equity increased 167%. Leverage magnifies outcomes both ways.","alphaUse":"LBO alpha must come from operational improvement, smart purchase price, capital structure, and exit discipline—not just financial engineering that works only in benign credit markets."},{"id":"collateral","title":"Collateral Call / Margin Call","category":"Liquidity","formula":"Additional Collateral = Exposure × New Margin Requirement − Exposure × Old Margin Requirement","inputs":[["exposure","Derivative exposure",500000000],["old","Old margin requirement %",10],["new","New margin requirement %",18]],"result":"$40,000,000.00","explain":"A collateral call is a demand to post more cash or eligible securities against an exposure.","acronym":"IM = Initial Margin. VM = Variation Margin.","variables":["Exposure = amount subject to collateral requirement","Old/New Margin Requirement = collateral percentage before and after stress"],"marketExample":"Example: $500m exposure, margin rises from 10% to 18%. Additional collateral = $500m × (18% − 10%) = $40m.","beforeAfter":"Before: $50m collateral required. After stress: $90m required. The $40m gap is immediate liquidity pressure.","alphaUse":"Liquidity alpha is avoiding forced selling. Analysts must test whether a strategy can survive collateral calls, redemptions, and funding withdrawal."}],"glossary":[{"term":"Active Risk","definition":"Risk taken relative to a benchmark; often measured as tracking error.","category":"Portfolio / Risk","acronym":"","explanation":"Risk taken relative to a benchmark; often measured as tracking error. For an analyst, this belongs in the risk and position-sizing layer: it helps separate true insight from market exposure, concentration, crowding, or hidden drawdown risk.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Active Share","definition":"Percentage of portfolio holdings that differs from the benchmark.","category":"Portfolio / Risk","acronym":"","explanation":"Percentage of portfolio holdings that differs from the benchmark. For an analyst, this belongs in the risk and position-sizing layer: it helps separate true insight from market exposure, concentration, crowding, or hidden drawdown risk.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Agency Conflict","definition":"A conflict where managers, bankers, agents, or advisers may act in their own interest rather than the owner/client interest.","category":"Mental Model","acronym":"","explanation":"A conflict where managers, bankers, agents, or advisers may act in their own interest rather than the owner/client interest. Use it as a thinking discipline, not a slogan: it should change how you frame evidence, downside, incentives, uncertainty, and behavioural mistakes.","sourceName":"Uploaded Finance Reading Essentials guide","sourceUrl":"#sources","sourceQuality":"Primary reading source; no single regulator definition"},{"term":"Alpha (α)","definition":"Return above what market exposure or factor exposure explains. Not the same as positive return.","category":"Formula / Metric","acronym":"α","explanation":"Return above what market exposure or factor exposure explains. Not the same as positive return. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Annualized Return","definition":"Return converted into a one-year equivalent rate.","category":"Formula / Metric","acronym":"","explanation":"Return converted into a one-year equivalent rate. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"FINRA — Understanding Bond Yield and Return","sourceUrl":"https://www.finra.org/investors/insights/bond-yield-return","sourceQuality":"Official industry-regulator investor reference"},{"term":"Arbitrage","definition":"Attempt to profit from price differences between related assets.","category":"Core Term","acronym":"","explanation":"Attempt to profit from price differences between related assets. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Ask / Offer","definition":"The price at which a seller is willing to sell.","category":"Core Term","acronym":"","explanation":"The price at which a seller is willing to sell. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Asset Allocation","definition":"Dividing capital among asset classes such as equities, bonds, cash, private assets, and alternatives.","category":"Credit / Fixed Income","acronym":"","explanation":"Dividing capital among asset classes such as equities, bonds, cash, private assets, and alternatives. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"SEC Investor.gov — Asset Allocation and Diversification","sourceUrl":"https://www.investor.gov/introduction-investing/getting-started/asset-allocation","sourceQuality":"Official investor-education definition"},{"term":"Assets Under Management (AUM)","definition":"Total capital managed by an investment firm, fund, or portfolio manager.","category":"Portfolio / Risk","acronym":"AUM","explanation":"Total capital managed by an investment firm, fund, or portfolio manager. For an analyst, this belongs in the risk and position-sizing layer: it helps separate true insight from market exposure, concentration, crowding, or hidden drawdown risk.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Basis Point (bp / bps)","definition":"One hundredth of one percentage point. 1 bp = 0.01%; 100 bps = 1.00%.","category":"Core Term","acronym":"bp / bps","explanation":"One hundredth of one percentage point. 1 bp = 0.01%; 100 bps = 1.00%. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Beta (β)","definition":"Sensitivity of an asset or portfolio to market movements.","category":"Formula / Metric","acronym":"β","explanation":"Sensitivity of an asset or portfolio to market movements. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Bid","definition":"The price at which a buyer is willing to buy.","category":"Core Term","acronym":"","explanation":"The price at which a buyer is willing to buy. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Bid-Ask Spread","definition":"Difference between ask price and bid price; an implicit trading cost.","category":"Credit / Fixed Income","acronym":"","explanation":"Difference between ask price and bid price; an implicit trading cost. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Black Swan","definition":"A rare, high-impact event outside normal expectations that is often rationalised after it happens.","category":"Formula / Metric","acronym":"","explanation":"A rare, high-impact event outside normal expectations that is often rationalised after it happens. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"Uploaded Finance Reading Essentials guide","sourceUrl":"#sources","sourceQuality":"Primary reading source; no single regulator definition"},{"term":"Bond","definition":"A debt security: an investor lends money to a borrower in exchange for interest and principal repayment.","category":"Credit / Fixed Income","acronym":"","explanation":"A debt security: an investor lends money to a borrower in exchange for interest and principal repayment. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"FINRA — Understanding Bond Yield and Return","sourceUrl":"https://www.finra.org/investors/insights/bond-yield-return","sourceQuality":"Official industry-regulator investor reference"},{"term":"Book Value","definition":"Accounting value of equity or assets on a balance sheet.","category":"Valuation / Company Analysis","acronym":"","explanation":"Accounting value of equity or assets on a balance sheet. For an analyst, this connects the business story to valuation: revenue quality, margins, reinvestment, capital structure, and terminal assumptions must move the estimated value enough to justify the trade.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Capital Asset Pricing Model (CAPM)","definition":"Model estimating required return as risk-free rate plus beta multiplied by the market risk premium.","category":"Formula / Metric","acronym":"CAPM","explanation":"Model estimating required return as risk-free rate plus beta multiplied by the market risk premium. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Portfolio Risk and Return Part II","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-2","sourceQuality":"Professional body curriculum reference"},{"term":"Cash Flow","definition":"Cash generated or consumed by a business or investment.","category":"Formula / Metric","acronym":"","explanation":"Cash generated or consumed by a business or investment. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Collateral Call","definition":"Demand to post additional security against a loan or derivative exposure.","category":"Core Term","acronym":"","explanation":"Demand to post additional security against a loan or derivative exposure. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"CFTC — Swaps and Derivatives Education","sourceUrl":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm","sourceQuality":"Official derivatives-regulator reference"},{"term":"Collateralized Debt Obligation (CDO)","definition":"Structured product backed by pools of debt obligations, divided into tranches.","category":"Credit / Fixed Income","acronym":"CDO","explanation":"Structured product backed by pools of debt obligations, divided into tranches. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"CFTC — Swaps and Derivatives Education","sourceUrl":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm","sourceQuality":"Official derivatives-regulator reference"},{"term":"Compound Annual Growth Rate (CAGR)","definition":"Smoothed annual growth rate over a multi-year period: (Ending ÷ Beginning)^(1/Years) − 1.","category":"Formula / Metric","acronym":"CAGR","explanation":"Smoothed annual growth rate over a multi-year period: (Ending ÷ Beginning)^(1/Years) − 1. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Compounding","definition":"Process where returns generate future returns.","category":"Formula / Metric","acronym":"","explanation":"Process where returns generate future returns. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Conditional Value at Risk (CVaR)","definition":"Expected loss beyond the VaR threshold; also called expected shortfall.","category":"Formula / Metric","acronym":"CVaR","explanation":"Expected loss beyond the VaR threshold; also called expected shortfall. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Consumer Price Index (CPI)","definition":"Inflation measure tracking changes in prices paid by consumers.","category":"Core Term","acronym":"CPI","explanation":"Inflation measure tracking changes in prices paid by consumers. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"U.S. Bureau of Labor Statistics — CPI","sourceUrl":"https://www.bls.gov/cpi/","sourceQuality":"Official government statistics source"},{"term":"Correlation (ρ)","definition":"Standardised measure of co-movement between -1 and +1.","category":"Formula / Metric","acronym":"ρ","explanation":"Standardised measure of co-movement between -1 and +1. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Portfolio Risk and Return Part I","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-1","sourceQuality":"Professional body curriculum reference"},{"term":"Counterparty Risk","definition":"Risk that the other party to a trade or contract fails to perform.","category":"Portfolio / Risk","acronym":"","explanation":"Risk that the other party to a trade or contract fails to perform. For an analyst, this belongs in the risk and position-sizing layer: it helps separate true insight from market exposure, concentration, crowding, or hidden drawdown risk.","sourceName":"CFTC — Swaps and Derivatives Education","sourceUrl":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm","sourceQuality":"Official derivatives-regulator reference"},{"term":"Coupon","definition":"Periodic interest payment on a bond.","category":"Credit / Fixed Income","acronym":"","explanation":"Periodic interest payment on a bond. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"FINRA — Understanding Bond Yield and Return","sourceUrl":"https://www.finra.org/investors/insights/bond-yield-return","sourceQuality":"Official industry-regulator investor reference"},{"term":"Covariance","definition":"Measure of how two assets move together in raw units.","category":"Core Term","acronym":"","explanation":"Measure of how two assets move together in raw units. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"CFA Institute — Portfolio Risk and Return Part I","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-1","sourceQuality":"Professional body curriculum reference"},{"term":"Credit Default Swap (CDS)","definition":"Derivative contract that pays if a specified borrower/security experiences a credit event.","category":"Credit / Fixed Income","acronym":"CDS","explanation":"Derivative contract that pays if a specified borrower/security experiences a credit event. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"CFTC — Swaps and Derivatives Education","sourceUrl":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm","sourceQuality":"Official derivatives-regulator reference"},{"term":"Credit Spread","definition":"Extra yield above a risk-free benchmark to compensate for credit risk.","category":"Formula / Metric","acronym":"","explanation":"Extra yield above a risk-free benchmark to compensate for credit risk. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"FINRA — Bond Spreads","sourceUrl":"https://www.finra.org/investors/insights/spread-word-what-you-need-know-about-bond-spreads","sourceQuality":"Official industry-regulator investor reference"},{"term":"Debt Service","definition":"Cash needed to pay interest and principal on debt.","category":"Core Term","acronym":"","explanation":"Cash needed to pay interest and principal on debt. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Default","definition":"Failure to meet debt obligations.","category":"Credit / Fixed Income","acronym":"","explanation":"Failure to meet debt obligations. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"FINRA — Understanding Bond Yield and Return","sourceUrl":"https://www.finra.org/investors/insights/bond-yield-return","sourceQuality":"Official industry-regulator investor reference"},{"term":"Discount Rate","definition":"Required rate of return used to convert future cash flows into present value.","category":"Formula / Metric","acronym":"","explanation":"Required rate of return used to convert future cash flows into present value. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Discounted Cash Flow (DCF)","definition":"Valuation method based on present value of expected future cash flows.","category":"Formula / Metric","acronym":"DCF","explanation":"Valuation method based on present value of expected future cash flows. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Diversification","definition":"Spreading risk across assets that do not all fail or move together.","category":"Credit / Fixed Income","acronym":"","explanation":"Spreading risk across assets that do not all fail or move together. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"SEC Investor.gov — Asset Allocation and Diversification","sourceUrl":"https://www.investor.gov/introduction-investing/getting-started/asset-allocation","sourceQuality":"Official investor-education definition"},{"term":"Dividend Yield","definition":"Annual dividend divided by share price.","category":"Formula / Metric","acronym":"","explanation":"Annual dividend divided by share price. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Drawdown","definition":"Peak-to-trough loss over a period.","category":"Core Term","acronym":"","explanation":"Peak-to-trough loss over a period. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Earnings Before Interest, Tax, Depreciation and Amortisation (EBITDA)","definition":"Operating profit proxy before financing, tax, depreciation, and amortisation effects.","category":"Valuation / Company Analysis","acronym":"EBITDA","explanation":"Operating profit proxy before financing, tax, depreciation, and amortisation effects. For an analyst, this connects the business story to valuation: revenue quality, margins, reinvestment, capital structure, and terminal assumptions must move the estimated value enough to justify the trade.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Earnings Per Share (EPS)","definition":"Company earnings divided by shares outstanding.","category":"Formula / Metric","acronym":"EPS","explanation":"Company earnings divided by shares outstanding. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Earnings Yield (EY)","definition":"Earnings per share divided by share price; inverse of P/E.","category":"Formula / Metric","acronym":"EY","explanation":"Earnings per share divided by share price; inverse of P/E. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Efficient Frontier","definition":"Set of portfolios offering the highest expected return for each level of risk.","category":"Formula / Metric","acronym":"","explanation":"Set of portfolios offering the highest expected return for each level of risk. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Portfolio Risk and Return Part I","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-1","sourceQuality":"Professional body curriculum reference"},{"term":"Enterprise Value (EV)","definition":"Value of the operating business: equity value plus net debt and other claims.","category":"Valuation / Company Analysis","acronym":"EV","explanation":"Value of the operating business: equity value plus net debt and other claims. For an analyst, this connects the business story to valuation: revenue quality, margins, reinvestment, capital structure, and terminal assumptions must move the estimated value enough to justify the trade.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Exchange-Traded Fund (ETF)","definition":"Fund traded on an exchange, often tracking an index or asset class.","category":"Funds / Products","acronym":"ETF","explanation":"Fund traded on an exchange, often tracking an index or asset class. For an analyst or allocator, this helps determine whether a product delivers genuine skill, cheap beta, factor exposure, or expensive complexity.","sourceName":"SEC Investor.gov — Mutual Funds and ETFs","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4","sourceQuality":"Official investor-education reference"},{"term":"Expected Credit Loss (ECL)","definition":"Expected loss from credit risk: PD × LGD × EAD.","category":"Formula / Metric","acronym":"ECL","explanation":"Expected loss from credit risk: PD × LGD × EAD. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"BIS FSI — IFRS 9 Expected Loss Provisioning","sourceUrl":"https://www.bis.org/fsi/fsisummaries/ifrs9.pdf","sourceQuality":"Official banking-policy reference PDF"},{"term":"Expected Return E(R)","definition":"Probability-weighted average return.","category":"Formula / Metric","acronym":"R","explanation":"Probability-weighted average return. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Portfolio Risk and Return Part I","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-1","sourceQuality":"Professional body curriculum reference"},{"term":"Expected Return of Investment E(Ri)","definition":"Expected return for a specific investment i.","category":"Formula / Metric","acronym":"Ri","explanation":"Expected return for a specific investment i. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Portfolio Risk and Return Part II","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-2","sourceQuality":"Professional body curriculum reference"},{"term":"Expected Return of Market E(Rm)","definition":"Expected return for the market portfolio.","category":"Formula / Metric","acronym":"Rm","explanation":"Expected return for the market portfolio. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Portfolio Risk and Return Part II","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-2","sourceQuality":"Professional body curriculum reference"},{"term":"Expected Return of Portfolio E(Rp)","definition":"Weighted average expected return across portfolio holdings.","category":"Formula / Metric","acronym":"Rp","explanation":"Weighted average expected return across portfolio holdings. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Portfolio Risk and Return Part I","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-1","sourceQuality":"Professional body curriculum reference"},{"term":"Expense Ratio","definition":"Annual fund cost as a percentage of assets.","category":"Formula / Metric","acronym":"","explanation":"Annual fund cost as a percentage of assets. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Expense Ratio","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary/expense-ratio","sourceQuality":"Official investor-education definition"},{"term":"Exposure at Default (EAD)","definition":"Amount exposed to loss if default occurs.","category":"Formula / Metric","acronym":"EAD","explanation":"Amount exposed to loss if default occurs. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"BIS Basel Framework — IRB Risk Components","sourceUrl":"https://www.bis.org/basel_framework/chapter/CRE/32.htm","sourceQuality":"Official banking-regulator framework"},{"term":"Face Value / Par Value","definition":"Principal amount repaid at bond maturity.","category":"Credit / Fixed Income","acronym":"","explanation":"Principal amount repaid at bond maturity. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"FINRA — Understanding Bond Yield and Return","sourceUrl":"https://www.finra.org/investors/insights/bond-yield-return","sourceQuality":"Official industry-regulator investor reference"},{"term":"Factor Exposure","definition":"Sensitivity to systematic drivers such as value, quality, momentum, size, rates, or credit.","category":"Formula / Metric","acronym":"","explanation":"Sensitivity to systematic drivers such as value, quality, momentum, size, rates, or credit. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Fat Tails","definition":"Return distribution where extreme outcomes are more common than a normal distribution assumes.","category":"Formula / Metric","acronym":"","explanation":"Return distribution where extreme outcomes are more common than a normal distribution assumes. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Free Cash Flow (FCF)","definition":"Cash available after operating expenses and capital expenditure.","category":"Funds / Products","acronym":"FCF","explanation":"Cash available after operating expenses and capital expenditure. For an analyst or allocator, this helps determine whether a product delivers genuine skill, cheap beta, factor exposure, or expensive complexity.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Fundamental Analysis","definition":"Analysis of business economics, financial statements, industry structure, management, and valuation.","category":"Funds / Products","acronym":"","explanation":"Analysis of business economics, financial statements, industry structure, management, and valuation. For an analyst or allocator, this helps determine whether a product delivers genuine skill, cheap beta, factor exposure, or expensive complexity.","sourceName":"SEC Investor.gov — Mutual Funds and ETFs","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4","sourceQuality":"Official investor-education reference"},{"term":"Gross Return","definition":"Return before fees and costs.","category":"Formula / Metric","acronym":"","explanation":"Return before fees and costs. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Hedge Fund","definition":"Flexible private investment fund that may use leverage, shorting, derivatives, and complex strategies.","category":"Formula / Metric","acronym":"","explanation":"Flexible private investment fund that may use leverage, shorting, derivatives, and complex strategies. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Private Funds","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/investment-products/private-investment-funds","sourceQuality":"Official investor-education reference"},{"term":"Illiquidity Premium","definition":"Extra expected return for holding assets that are difficult to sell quickly.","category":"Formula / Metric","acronym":"","explanation":"Extra expected return for holding assets that are difficult to sell quickly. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Index Fund","definition":"Fund designed to track a market index.","category":"Funds / Products","acronym":"","explanation":"Fund designed to track a market index. For an analyst or allocator, this helps determine whether a product delivers genuine skill, cheap beta, factor exposure, or expensive complexity.","sourceName":"SEC Investor.gov — Mutual Funds and ETFs","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4","sourceQuality":"Official investor-education reference"},{"term":"Information Ratio (IR)","definition":"Active return divided by tracking error.","category":"Formula / Metric","acronym":"IR","explanation":"Active return divided by tracking error. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Measures of Risk-Adjusted Return","sourceUrl":"https://rpc.cfainstitute.org/sites/default/files/-/media/documents/code/gips/measures-risk-adjusted-return.pdf","sourceQuality":"Professional body standards/reference PDF"},{"term":"Initial Margin (IM)","definition":"Collateral posted at trade inception or required to open/maintain a position.","category":"Core Term","acronym":"IM","explanation":"Collateral posted at trade inception or required to open/maintain a position. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"CFTC — Swaps and Derivatives Education","sourceUrl":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm","sourceQuality":"Official derivatives-regulator reference"},{"term":"Internal Rate of Return (IRR)","definition":"Annualized discount rate that sets investment net present value to zero.","category":"Formula / Metric","acronym":"IRR","explanation":"Annualized discount rate that sets investment net present value to zero. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Intrinsic Value","definition":"Estimated economic value of a business or security.","category":"Valuation / Company Analysis","acronym":"","explanation":"Estimated economic value of a business or security. For an analyst, this connects the business story to valuation: revenue quality, margins, reinvestment, capital structure, and terminal assumptions must move the estimated value enough to justify the trade.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Investment","definition":"Security purchase based on analysis, safety of principal, and adequate return.","category":"Formula / Metric","acronym":"","explanation":"Security purchase based on analysis, safety of principal, and adequate return. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Junk Bond","definition":"High-yield, below-investment-grade bond.","category":"Formula / Metric","acronym":"","explanation":"High-yield, below-investment-grade bond. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"FINRA — Understanding Bond Yield and Return","sourceUrl":"https://www.finra.org/investors/insights/bond-yield-return","sourceQuality":"Official industry-regulator investor reference"},{"term":"Kurtosis","definition":"Measure of tail heaviness in a return distribution.","category":"Formula / Metric","acronym":"","explanation":"Measure of tail heaviness in a return distribution. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Leverage","definition":"Use of borrowed money or derivatives to increase exposure.","category":"Core Term","acronym":"","explanation":"Use of borrowed money or derivatives to increase exposure. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"Federal Reserve — Financial Stability Report: Leverage","sourceUrl":"https://www.federalreserve.gov/publications/April-2025-financial-stability-report-Leverage-in-the-Financial-Sector.htm","sourceQuality":"Official central-bank stability reference"},{"term":"Leveraged Buyout (LBO)","definition":"Acquisition funded with significant debt.","category":"Funds / Products","acronym":"LBO","explanation":"Acquisition funded with significant debt. For an analyst or allocator, this helps determine whether a product delivers genuine skill, cheap beta, factor exposure, or expensive complexity.","sourceName":"SEC Investor.gov — Private Funds","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/investment-products/private-investment-funds","sourceQuality":"Official investor-education reference"},{"term":"Liquidity","definition":"Ability to sell, buy, or fund an asset without severe price impact.","category":"Funds / Products","acronym":"","explanation":"Ability to sell, buy, or fund an asset without severe price impact. For an analyst or allocator, this helps determine whether a product delivers genuine skill, cheap beta, factor exposure, or expensive complexity.","sourceName":"Federal Reserve — Financial Stability Reports","sourceUrl":"https://www.federalreserve.gov/publications/financial-stability-report.htm","sourceQuality":"Official central-bank stability reference"},{"term":"Loss Given Default (LGD)","definition":"Percentage of exposure lost after default, net of recovery.","category":"Formula / Metric","acronym":"LGD","explanation":"Percentage of exposure lost after default, net of recovery. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"BIS Basel Framework — IRB Risk Components","sourceUrl":"https://www.bis.org/basel_framework/chapter/CRE/32.htm","sourceQuality":"Official banking-regulator framework"},{"term":"Margin Call","definition":"Demand to add funds or collateral after a position moves against you or requirements rise.","category":"Funds / Products","acronym":"","explanation":"Demand to add funds or collateral after a position moves against you or requirements rise. For an analyst or allocator, this helps determine whether a product delivers genuine skill, cheap beta, factor exposure, or expensive complexity.","sourceName":"CFTC — Swaps and Derivatives Education","sourceUrl":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm","sourceQuality":"Official derivatives-regulator reference"},{"term":"Margin of Safety (MOS)","definition":"Cushion between estimated intrinsic value and market price.","category":"Valuation / Company Analysis","acronym":"MOS","explanation":"Cushion between estimated intrinsic value and market price. For an analyst, this connects the business story to valuation: revenue quality, margins, reinvestment, capital structure, and terminal assumptions must move the estimated value enough to justify the trade.","sourceName":"CFTC — Swaps and Derivatives Education","sourceUrl":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm","sourceQuality":"Official derivatives-regulator reference"},{"term":"Mark-to-Market","definition":"Valuing assets using current market prices.","category":"Core Term","acronym":"","explanation":"Valuing assets using current market prices. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Market Capitalisation","definition":"Equity market value: share price × shares outstanding.","category":"Valuation / Company Analysis","acronym":"","explanation":"Equity market value: share price × shares outstanding. For an analyst, this connects the business story to valuation: revenue quality, margins, reinvestment, capital structure, and terminal assumptions must move the estimated value enough to justify the trade.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Market Risk Premium","definition":"Expected market return minus risk-free rate.","category":"Formula / Metric","acronym":"","explanation":"Expected market return minus risk-free rate. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Portfolio Risk and Return Part II","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-2","sourceQuality":"Professional body curriculum reference"},{"term":"Mean-Variance Analysis","definition":"Portfolio framework using expected return, variance, covariance, and correlation.","category":"Formula / Metric","acronym":"","explanation":"Portfolio framework using expected return, variance, covariance, and correlation. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Portfolio Risk and Return Part I","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-1","sourceQuality":"Professional body curriculum reference"},{"term":"Mediocristan","definition":"Taleb term for domains where no single observation dominates the total.","category":"Core Term","acronym":"","explanation":"Taleb term for domains where no single observation dominates the total. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"Uploaded Finance Reading Essentials guide","sourceUrl":"#sources","sourceQuality":"Primary reading source; no single regulator definition"},{"term":"Moral Hazard","definition":"Taking more risk because someone else bears part of the downside.","category":"Portfolio / Risk","acronym":"","explanation":"Taking more risk because someone else bears part of the downside. For an analyst, this belongs in the risk and position-sizing layer: it helps separate true insight from market exposure, concentration, crowding, or hidden drawdown risk.","sourceName":"Federal Reserve — Financial Stability Reports","sourceUrl":"https://www.federalreserve.gov/publications/financial-stability-report.htm","sourceQuality":"Official central-bank stability reference"},{"term":"Mortgage-Backed Security (MBS)","definition":"Security backed by a pool of mortgages.","category":"Credit / Fixed Income","acronym":"MBS","explanation":"Security backed by a pool of mortgages. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Net Asset Value (NAV)","definition":"Fund assets minus liabilities, usually per share/unit.","category":"Funds / Products","acronym":"NAV","explanation":"Fund assets minus liabilities, usually per share/unit. For an analyst or allocator, this helps determine whether a product delivers genuine skill, cheap beta, factor exposure, or expensive complexity.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Net Present Value (NPV)","definition":"Present value of future cash flows minus initial investment.","category":"Formula / Metric","acronym":"NPV","explanation":"Present value of future cash flows minus initial investment. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Net Return","definition":"Return after fees, trading costs, taxes, and other expenses.","category":"Formula / Metric","acronym":"","explanation":"Return after fees, trading costs, taxes, and other expenses. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Notional","definition":"Reference amount on which a derivative payoff is calculated.","category":"Core Term","acronym":"","explanation":"Reference amount on which a derivative payoff is calculated. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"CFTC — Swaps and Derivatives Education","sourceUrl":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm","sourceQuality":"Official derivatives-regulator reference"},{"term":"Personal Consumption Expenditures (PCE)","definition":"U.S. inflation measure tracked by the Federal Reserve.","category":"Core Term","acronym":"PCE","explanation":"U.S. inflation measure tracked by the Federal Reserve. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"U.S. Bureau of Economic Analysis — PCE Price Index","sourceUrl":"https://www.bea.gov/data/personal-consumption-expenditures-price-index","sourceQuality":"Official government statistics source"},{"term":"Position Sizing","definition":"Determining how much capital to allocate to an investment.","category":"Core Term","acronym":"","explanation":"Determining how much capital to allocate to an investment. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Present Value (PV)","definition":"Current worth of a future cash flow discounted at a required return.","category":"Formula / Metric","acronym":"PV","explanation":"Current worth of a future cash flow discounted at a required return. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Price-to-Earnings Ratio (P/E)","definition":"Share price divided by earnings per share.","category":"Formula / Metric","acronym":"P/E","explanation":"Share price divided by earnings per share. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Private Equity (PE)","definition":"Investment in private companies or buyouts, often with active ownership and leverage.","category":"Funds / Products","acronym":"PE","explanation":"Investment in private companies or buyouts, often with active ownership and leverage. For an analyst or allocator, this helps determine whether a product delivers genuine skill, cheap beta, factor exposure, or expensive complexity.","sourceName":"SEC Investor.gov — Private Funds","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/investment-products/private-investment-funds","sourceQuality":"Official investor-education reference"},{"term":"Probability of Default (PD)","definition":"Likelihood that a borrower defaults over a defined horizon.","category":"Formula / Metric","acronym":"PD","explanation":"Likelihood that a borrower defaults over a defined horizon. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"BIS Basel Framework — IRB Risk Components","sourceUrl":"https://www.bis.org/basel_framework/chapter/CRE/32.htm","sourceQuality":"Official banking-regulator framework"},{"term":"Real Return","definition":"Return after inflation.","category":"Formula / Metric","acronym":"","explanation":"Return after inflation. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"FINRA — Understanding Bond Yield and Return","sourceUrl":"https://www.finra.org/investors/insights/bond-yield-return","sourceQuality":"Official industry-regulator investor reference"},{"term":"Rebalancing","definition":"Returning a portfolio to target weights by trimming winners and adding to laggards.","category":"Formula / Metric","acronym":"","explanation":"Returning a portfolio to target weights by trimming winners and adding to laggards. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Asset Allocation and Diversification","sourceUrl":"https://www.investor.gov/introduction-investing/getting-started/asset-allocation","sourceQuality":"Official investor-education definition"},{"term":"Recovery Rate","definition":"Percentage of value recovered after default.","category":"Formula / Metric","acronym":"","explanation":"Percentage of value recovered after default. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"BIS Basel Framework — IRB Risk Components","sourceUrl":"https://www.bis.org/basel_framework/chapter/CRE/32.htm","sourceQuality":"Official banking-regulator framework"},{"term":"Refinancing Risk","definition":"Risk that debt cannot be rolled over or can only be refinanced at punitive terms.","category":"Portfolio / Risk","acronym":"","explanation":"Risk that debt cannot be rolled over or can only be refinanced at punitive terms. For an analyst, this belongs in the risk and position-sizing layer: it helps separate true insight from market exposure, concentration, crowding, or hidden drawdown risk.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Return on Invested Capital (ROIC)","definition":"Profit generated per dollar of capital invested in the business.","category":"Formula / Metric","acronym":"ROIC","explanation":"Profit generated per dollar of capital invested in the business. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Risk-Free Rate (Rf)","definition":"Baseline return on a very low-risk asset, often proxied by government securities.","category":"Formula / Metric","acronym":"Rf","explanation":"Baseline return on a very low-risk asset, often proxied by government securities. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"U.S. Treasury — Interest Rates","sourceUrl":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates","sourceQuality":"Official government rate data"},{"term":"S&P 500","definition":"Index of large U.S. listed companies, commonly used as a U.S. equity-market benchmark.","category":"Core Term","acronym":"","explanation":"Index of large U.S. listed companies, commonly used as a U.S. equity-market benchmark. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Sharpe Ratio (SR)","definition":"Excess return divided by volatility.","category":"Formula / Metric","acronym":"SR","explanation":"Excess return divided by volatility. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Measures of Risk-Adjusted Return","sourceUrl":"https://rpc.cfainstitute.org/sites/default/files/-/media/documents/code/gips/measures-risk-adjusted-return.pdf","sourceQuality":"Professional body standards/reference PDF"},{"term":"Short Selling","definition":"Selling borrowed securities to profit from price declines, with potentially unlimited loss.","category":"Core Term","acronym":"","explanation":"Selling borrowed securities to profit from price declines, with potentially unlimited loss. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Skewness","definition":"Measure of asymmetry in return distribution.","category":"Formula / Metric","acronym":"","explanation":"Measure of asymmetry in return distribution. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Speculation","definition":"Bet on price movement or uncertain outcome without adequate analytical protection.","category":"Mental Model","acronym":"","explanation":"Bet on price movement or uncertain outcome without adequate analytical protection. Use it as a thinking discipline, not a slogan: it should change how you frame evidence, downside, incentives, uncertainty, and behavioural mistakes.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"Standard Deviation (σ)","definition":"Statistical measure of return dispersion; commonly used as volatility.","category":"Formula / Metric","acronym":"σ","explanation":"Statistical measure of return dispersion; commonly used as volatility. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Structured Investment Vehicle (SIV)","definition":"Vehicle that borrows short-term and invests in longer-term assets, often creating funding mismatch.","category":"Credit / Fixed Income","acronym":"SIV","explanation":"Vehicle that borrows short-term and invests in longer-term assets, often creating funding mismatch. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"Federal Reserve — Financial Stability Reports","sourceUrl":"https://www.federalreserve.gov/publications/financial-stability-report.htm","sourceQuality":"Official central-bank stability reference"},{"term":"Synthetic CDO","definition":"CDO created using credit derivatives rather than actual cash bonds or loans.","category":"Credit / Fixed Income","acronym":"","explanation":"CDO created using credit derivatives rather than actual cash bonds or loans. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"CFTC — Swaps and Derivatives Education","sourceUrl":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm","sourceQuality":"Official derivatives-regulator reference"},{"term":"Systemic Risk","definition":"Risk that stress spreads through the financial system.","category":"Credit / Fixed Income","acronym":"","explanation":"Risk that stress spreads through the financial system. For an analyst, this is a solvency, cash-flow, and downside-protection concept: it helps test whether promised return compensates for default, liquidity, refinancing, and recovery risk.","sourceName":"Federal Reserve — Financial Stability Reports","sourceUrl":"https://www.federalreserve.gov/publications/financial-stability-report.htm","sourceQuality":"Official central-bank stability reference"},{"term":"Tail Risk","definition":"Risk of rare but severe outcomes.","category":"Portfolio / Risk","acronym":"","explanation":"Risk of rare but severe outcomes. For an analyst, this belongs in the risk and position-sizing layer: it helps separate true insight from market exposure, concentration, crowding, or hidden drawdown risk.","sourceName":"Uploaded Finance Reading Essentials guide","sourceUrl":"#sources","sourceQuality":"Primary reading source; no single regulator definition"},{"term":"Total Return (TR)","definition":"Price return plus income return.","category":"Formula / Metric","acronym":"TR","explanation":"Price return plus income return. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"FINRA — Understanding Bond Yield and Return","sourceUrl":"https://www.finra.org/investors/insights/bond-yield-return","sourceQuality":"Official industry-regulator investor reference"},{"term":"Tracking Error","definition":"Standard deviation of active return versus a benchmark.","category":"Formula / Metric","acronym":"","explanation":"Standard deviation of active return versus a benchmark. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Tranche","definition":"Layer of risk/return in a structured product.","category":"Formula / Metric","acronym":"","explanation":"Layer of risk/return in a structured product. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Turnover","definition":"Frequency with which a fund buys and sells holdings.","category":"Funds / Products","acronym":"","explanation":"Frequency with which a fund buys and sells holdings. For an analyst or allocator, this helps determine whether a product delivers genuine skill, cheap beta, factor exposure, or expensive complexity.","sourceName":"SEC Investor.gov Glossary","sourceUrl":"https://www.investor.gov/introduction-investing/investing-basics/glossary","sourceQuality":"Official investor-education glossary"},{"term":"U.S. Dollar (USD)","definition":"Currency used in the market examples in this portal.","category":"Core Term","acronym":"USD","explanation":"Currency used in the market examples in this portal. Use it as part of the investment vocabulary layer: define it precisely before using it in a thesis, memo, model, or portfolio discussion.","sourceName":"U.S. Treasury — Interest Rates","sourceUrl":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates","sourceQuality":"Official government rate data"},{"term":"Value at Risk (VaR)","definition":"Estimate of potential loss over a horizon at a confidence level; can miss tail severity.","category":"Portfolio / Risk","acronym":"VaR","explanation":"Estimate of potential loss over a horizon at a confidence level; can miss tail severity. For an analyst, this belongs in the risk and position-sizing layer: it helps separate true insight from market exposure, concentration, crowding, or hidden drawdown risk.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Variant Perception","definition":"A view that differs from consensus and is material enough to affect valuation.","category":"Valuation / Company Analysis","acronym":"","explanation":"A view that differs from consensus and is material enough to affect valuation. For an analyst, this connects the business story to valuation: revenue quality, margins, reinvestment, capital structure, and terminal assumptions must move the estimated value enough to justify the trade.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Variation Margin (VM)","definition":"Collateral exchanged as market values change.","category":"Valuation / Company Analysis","acronym":"VM","explanation":"Collateral exchanged as market values change. For an analyst, this connects the business story to valuation: revenue quality, margins, reinvestment, capital structure, and terminal assumptions must move the estimated value enough to justify the trade.","sourceName":"CFTC — Swaps and Derivatives Education","sourceUrl":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm","sourceQuality":"Official derivatives-regulator reference"},{"term":"Volatility","definition":"Degree of price or return fluctuation, often measured by standard deviation.","category":"Formula / Metric","acronym":"","explanation":"Degree of price or return fluctuation, often measured by standard deviation. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Investment Risk Measures","sourceUrl":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk","sourceQuality":"Professional body reference"},{"term":"Weight (w)","definition":"Percentage allocation to an asset in a portfolio.","category":"Formula / Metric","acronym":"w","explanation":"Percentage allocation to an asset in a portfolio. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"CFA Institute — Portfolio Risk and Return Part I","sourceUrl":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-1","sourceQuality":"Professional body curriculum reference"},{"term":"Weighted Average Cost of Capital (WACC)","definition":"Blended required return for debt and equity capital.","category":"Formula / Metric","acronym":"WACC","explanation":"Blended required return for debt and equity capital. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"SEC Investor.gov — Using EDGAR / Company Filings","sourceUrl":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research","sourceQuality":"Official company-filing reference"},{"term":"Yield","definition":"Expected return on a bond if held under stated assumptions.","category":"Formula / Metric","acronym":"","explanation":"Expected return on a bond if held under stated assumptions. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"FINRA — Understanding Bond Yield and Return","sourceUrl":"https://www.finra.org/investors/insights/bond-yield-return","sourceQuality":"Official industry-regulator investor reference"},{"term":"Yield to Maturity (YTM)","definition":"Annualised return if a bond is held to maturity and cash flows occur as expected.","category":"Formula / Metric","acronym":"YTM","explanation":"Annualised return if a bond is held to maturity and cash flows occur as expected. In practice, calculate it from the stated inputs, then ask what changed before versus after costs, inflation, leverage, or risk adjustment. The number is useful only when it changes an investment decision.","sourceName":"FINRA — Understanding Bond Yield and Return","sourceUrl":"https://www.finra.org/investors/insights/bond-yield-return","sourceQuality":"Official industry-regulator investor reference"}],"books":[{"title":"The Intelligent Investor","author":"Benjamin Graham","focus":"Value investing, investment vs speculation, margin of safety, Mr. Market, discipline.","level":"Foundation"},{"title":"A Random Walk Down Wall Street","author":"Burton Malkiel","focus":"Market efficiency, indexing, behavioural traps, rebalancing, lifecycle investing.","level":"Foundation"},{"title":"Bogle on Mutual Funds","author":"John C. Bogle","focus":"Cost control, indexing, mutual fund analysis, compounding cost drag.","level":"Foundation"},{"title":"Capital Ideas","author":"Peter L. Bernstein","focus":"Modern portfolio theory, covariance, efficient frontier, CAPM, options thinking.","level":"Analyst"},{"title":"Capital Ideas Evolving","author":"Peter L. Bernstein","focus":"Alpha-beta separation, model limits, institutional risk management.","level":"Analyst"},{"title":"Manias, Panics, and Crashes","author":"Charles Kindleberger & Robert Aliber","focus":"Credit booms, bubbles, distress, contagion, lender-of-last-resort debates.","level":"Crisis"},{"title":"Fooled by Randomness","author":"Nassim Nicholas Taleb","focus":"Luck vs skill, survivorship bias, hidden risk, path dependence.","level":"Behaviour"},{"title":"The Black Swan","author":"Nassim Nicholas Taleb","focus":"Rare events, fat tails, fragility, robustness, barbell thinking.","level":"Behaviour"},{"title":"Liar’s Poker","author":"Michael Lewis","focus":"Wall Street trading culture, incentives, bond markets, salesmanship.","level":"Market Structure"},{"title":"The Big Short","author":"Michael Lewis","focus":"Subprime, MBS, CDOs, CDS, rating failure, asymmetric shorts.","level":"Market Structure"},{"title":"Barbarians at the Gate","author":"Bryan Burrough & John Helyar","focus":"LBOs, private equity, junk bonds, board governance, agency conflicts.","level":"Corporate Finance"},{"title":"When Genius Failed","author":"Roger Lowenstein","focus":"LTCM, leverage, arbitrage, model risk, crowded trades, counterparty risk.","level":"Crisis"},{"title":"Too Big to Fail","author":"Andrew Ross Sorkin","focus":"2008 crisis, systemic risk, liquidity, confidence, counterparty chains.","level":"Crisis"},{"title":"A Colossal Failure of Common Sense","author":"Lawrence McDonald & Patrick Robinson","focus":"Lehman, mortgage exposure, CDOs, SIVs, liquidity failure, leadership breakdown.","level":"Crisis"}],"quiz":[{"q":"What is the strongest practical purpose of a margin of safety?","a":["To guarantee the investment cannot lose money","To absorb valuation error and adverse surprises","To prove the market is always wrong","To maximise short-term upside"],"correct":1,"explain":"Margin of safety is a cushion, not a guarantee. It protects against uncertainty and estimation error.","category":"Foundation"},{"q":"A stock trades at $70 and conservative intrinsic value is $100. What is the margin of safety?","a":["30%","42.9%","70%","$170"],"correct":0,"explain":"($100 − $70) ÷ $100 = 30%.","category":"Valuation"},{"q":"Which statement best captures the random walk idea?","a":["All markets are perfectly priced forever","Past short-term price moves do not reliably predict future short-term moves","Fundamental analysis is illegal","Index funds always rise"],"correct":1,"explain":"Random walk thinking challenges reliable prediction from recent price patterns.","category":"Foundation"},{"q":"A fund earns 8% gross and charges 1.2% with 0.3% trading/tax drag. Approximate net return?","a":["9.5%","8.0%","6.5%","1.5%"],"correct":2,"explain":"8.0% − 1.2% − 0.3% = 6.5%.","category":"Cost"},{"q":"What does beta measure?","a":["Return above market exposure","Sensitivity to market movements","Probability of default","The bid-ask spread"],"correct":1,"explain":"Beta measures market sensitivity. Alpha is return beyond explained exposure.","category":"Portfolio"},{"q":"CAPM: Rf = 4%, market return = 9%, beta = 1.3. Expected return?","a":["5.0%","6.5%","10.5%","13.0%"],"correct":2,"explain":"4% + 1.3 × (9% − 4%) = 10.5%.","category":"Portfolio"},{"q":"Why can a high Sharpe Ratio be misleading?","a":["It ignores all return","It may hide skew, illiquidity, or tail-risk exposure","It only applies to bonds","It proves the manager is lucky"],"correct":1,"explain":"Sharpe relies on volatility and can miss non-normal crash risk.","category":"Risk"},{"q":"At 20x leverage, what asset decline wipes out equity, ignoring buffers?","a":["1%","5%","20%","50%"],"correct":1,"explain":"At 20x leverage, equity is 5% of assets. A 5% asset fall wipes it out.","category":"Risk"},{"q":"What is expected credit loss?","a":["PD × LGD × EAD","Coupon ÷ price","Beta × market return","Price ÷ EPS"],"correct":0,"explain":"Expected Loss = probability of default × loss given default × exposure at default.","category":"Credit"},{"q":"What is the main lesson of liquidity risk?","a":["An asset is always worth its model value","Cash needs can destroy firms before accounting insolvency is obvious","Only banks face liquidity risk","Liquidity always improves in a crisis"],"correct":1,"explain":"Funding and saleability can disappear when they are needed most.","category":"Crisis"},{"q":"Which is the best ELI10 explanation of diversification?","a":["Owning many identical bets","Putting every egg in the best basket","Owning things that do not all fail together","Buying whatever rose last year"],"correct":2,"explain":"Diversification depends on different drivers and correlations, not just count of holdings.","category":"Portfolio"},{"q":"Two assets have low or negative correlation. What usually happens to portfolio volatility?","a":["It must increase","It can decrease","It becomes zero","It becomes irrelevant"],"correct":1,"explain":"Low correlation is the mathematical source of diversification benefit.","category":"Portfolio"},{"q":"A Black Swan lesson is best stated as:","a":["Predict every rare event perfectly","Avoid being destroyed by what you cannot predict","Use only historical averages","Ignore extreme events"],"correct":1,"explain":"Taleb’s practical lesson is robustness and survival, not perfect prediction.","category":"Behaviour"},{"q":"Which question best tests Wall Street incentive risk?","a":["Is the product presentation attractive?","Who gets paid, who keeps the risk, and who loses if assumptions fail?","Is the product complex enough?","Did the market go up yesterday?"],"correct":1,"explain":"Follow incentives: compensation and risk transfer shape behaviour.","category":"Market Structure"},{"q":"What makes structured credit dangerous?","a":["It can never be valued","It can hide correlated risk behind complex tranches and ratings","It has no cash flows","It is always equity"],"correct":1,"explain":"Structures can change priority of losses, but cannot remove bad collateral or correlation risk.","category":"Credit"},{"q":"A CDS buyer pays premiums mainly to receive what?","a":["Equity dividends","Protection payout after a defined credit event","Voting rights","Tax refunds"],"correct":1,"explain":"A CDS pays if the reference entity/security triggers a credit event, subject to contract terms.","category":"Credit"},{"q":"In an LBO, equity returns are most directly boosted by:","a":["Using leverage and paying down debt if cash flows hold","Buying only index funds","Avoiding debt entirely","Increasing accounting complexity"],"correct":0,"explain":"Leverage magnifies equity outcomes, for better or worse.","category":"Corporate Finance"},{"q":"What is survivorship bias?","a":["Only looking at winners that survived and ignoring failures","A bond trading below par","The market risk premium","A perfectly diversified portfolio"],"correct":0,"explain":"Failed funds or strategies often disappear from the sample, making results look better.","category":"Behaviour"},{"q":"If nominal return is 8% and inflation is 3%, exact real return is closest to:","a":["3.00%","4.85%","5.00%","11.00%"],"correct":1,"explain":"1.08 ÷ 1.03 − 1 = 4.85%.","category":"Return"},{"q":"A bond’s price and yield generally move:","a":["In the same direction","In opposite directions","Randomly with no relation","Only on maturity date"],"correct":1,"explain":"When required yields rise, the present value of fixed coupons falls.","category":"Fixed Income"},{"q":"What is alpha?","a":["Return above what risk exposure explains","Any positive return","The first stock in a portfolio","Volatility"],"correct":0,"explain":"Alpha is excess return after adjusting for explained market/factor exposure.","category":"Portfolio"},{"q":"Which is the strongest analyst question from Malkiel-style market efficiency?","a":["Is it a good company?","What does the market misunderstand and is it material to valuation?","Did the stock go up yesterday?","Is the CEO famous?"],"correct":1,"explain":"A good company can still be a bad investment if expectations already price it in.","category":"Analyst"},{"q":"Why is cost control fiduciary at $35B scale?","a":["Fees do not matter at scale","Basis points become tens of millions of dollars","Only retail investors pay fees","Cost control replaces risk management"],"correct":1,"explain":"0.20% on $35B equals $70M per year.","category":"Cost"},{"q":"What is a collateral call?","a":["A demand to post extra security against an exposure","A dividend announcement","A stock split","A P/E adjustment"],"correct":0,"explain":"Collateral calls create liquidity pressure, especially in derivatives and secured financing.","category":"Liquidity"},{"q":"The best critique of a model is:","a":["Models are useless","Use the model but stress its assumptions and failure modes","Models are always perfect","Only use models in bull markets"],"correct":1,"explain":"Models are maps. The danger is forgetting the assumptions beneath them.","category":"Analyst"},{"q":"What does CAGR stand for?","a":["Current Annual Gross Return","Compound Annual Growth Rate","Capital Asset Growth Ratio","Credit Adjusted Growth Return"],"correct":1,"explain":"CAGR means Compound Annual Growth Rate: the smoothed annual growth rate over multiple years.","category":"Acronyms"},{"q":"In expected credit loss, what do PD, LGD, and EAD mean?","a":["Price, Leverage, Duration","Probability of Default, Loss Given Default, Exposure at Default","Portfolio Drawdown, Liquidity Gap, Expected Alpha Decay","Premium, Gamma, Delta"],"correct":1,"explain":"Expected Credit Loss = PD × LGD × EAD.","category":"Credit"},{"q":"What does EPS mean in the P/E formula?","a":["Expected Portfolio Spread","Earnings Per Share","Equity Price Sensitivity","Enterprise Profit Score"],"correct":1,"explain":"P/E = Price ÷ Earnings Per Share.","category":"Valuation"},{"q":"What does CAPM stand for?","a":["Capital Asset Pricing Model","Credit Asset Probability Model","Compound Annual Portfolio Measure","Corporate Alpha Pricing Method"],"correct":0,"explain":"CAPM estimates required return using the risk-free rate, beta, and market risk premium.","category":"Portfolio"},{"q":"What is the analyst use of alpha?","a":["To label any positive return as skill","To isolate return not explained by market/factor exposure","To ignore fees","To replace valuation"],"correct":1,"explain":"Alpha is excess return after risk adjustment; the analyst must prove it is not just beta, leverage, or luck.","category":"Analyst"}],"sources":[{"name":"Uploaded study guide: Finance Reading Essentials.docx","use":"Primary source for book list, concepts, short anchor quotes, examples, ELI10 explanations, glossary, and institutional framing.","url":"Uploaded file in this chat"},{"name":"SEC Investor.gov — Index Funds","use":"Validation that index funds seek to track the returns of a market index.","url":"https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4"},{"name":"SEC Investor.gov — Mutual Fund and ETF Fees and Expenses","use":"Validation that high-cost funds must perform better than low-cost funds to generate the same investor return.","url":"https://www.investor.gov/introduction-investing/investing-basics/glossary/mutual-fund-fees-and-expenses"},{"name":"SEC Investor.gov — Asset Allocation and Diversification","use":"Validation of diversification as spreading money among investments to reduce risk.","url":"https://www.investor.gov/introduction-investing/getting-started/asset-allocation"},{"name":"FINRA — Understanding Bond Yield and Return","use":"Validation of inverse relationship between bond price and yield.","url":"https://www.finra.org/investors/insights/bond-yield-return"},{"name":"CFA Institute — Portfolio Risk and Return Part I","use":"Validation that two-asset portfolio risk depends on weights, standard deviations, and correlation/covariance.","url":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-1"},{"name":"CFA Institute — Portfolio Risk and Return Part II","use":"Validation of CAPM expected return formula and beta-based market risk framing.","url":"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/portfolio-risk-return-part-2"},{"name":"CFA Institute Research Foundation — Measures of Risk-Adjusted Return","use":"Validation of Sharpe/risk-adjusted return framing.","url":"https://rpc.cfainstitute.org/sites/default/files/-/media/documents/code/gips/measures-risk-adjusted-return.pdf"},{"name":"Investor.gov — Compound Interest Calculator / education material","use":"Validation of compounding as interest earned on prior interest and basic growth mechanics.","url":"https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"},{"name":"Corporate Finance Institute — Expected Loss","use":"Validation of expected loss as PD × LGD × EAD.","url":"https://corporatefinanceinstitute.com/resources/career-map/sell-side/risk-management/expected-loss-definition-calculation-importance/"},{"name":"Federal Reserve — Financial Stability Report, Leverage in the Financial Sector","use":"Validation that leverage and liquidity risk remain active financial-stability concerns.","url":"https://www.federalreserve.gov/publications/April-2025-financial-stability-report-Leverage-in-the-Financial-Sector.htm"},{"name":"Live market snapshot captured in this chat","use":"Used for examples: SPY $745.40, BND $72.70, AAPL $313.39 with EPS $8.26 and P/E 37.94x, TLT $84.36. Captured 2026-07-09 00:15 UTC.","url":"Generated finance snapshot in this ChatGPT session"},{"name":"U.S. Treasury / market-rate snapshot","use":"Used as rate-context examples: 10-year Treasury yield around 4.58% in the July 9, 2026 market snapshot; the Federal Reserve H.15 release on July 8, 2026 showed recent Treasury constant-maturity and Treasury-bill rate context.","url":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates"},{"name":"SEC Investor.gov Glossary","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.investor.gov/introduction-investing/investing-basics/glossary"},{"name":"SEC Investor.gov — Expense Ratio","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.investor.gov/introduction-investing/investing-basics/glossary/expense-ratio"},{"name":"SEC Investor.gov — Mutual Funds and ETFs","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4"},{"name":"SEC Investor.gov — What Is Risk?","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.investor.gov/introduction-investing/investing-basics/what-risk"},{"name":"FINRA — Bond Spreads","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.finra.org/investors/insights/spread-word-what-you-need-know-about-bond-spreads"},{"name":"CFA Institute — Investment Risk Measures","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.cfainstitute.org/insights/articles/understanding-investment-risk"},{"name":"CFA Institute — Measures of Risk-Adjusted Return","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://rpc.cfainstitute.org/sites/default/files/-/media/documents/code/gips/measures-risk-adjusted-return.pdf"},{"name":"BIS Basel Framework — IRB Risk Components","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.bis.org/basel_framework/chapter/CRE/32.htm"},{"name":"BIS FSI — IFRS 9 Expected Loss Provisioning","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.bis.org/fsi/fsisummaries/ifrs9.pdf"},{"name":"CFTC — Swaps and Derivatives Education","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/what-is-a-swap.htm"},{"name":"Federal Reserve — Financial Stability Report: Leverage","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.federalreserve.gov/publications/April-2025-financial-stability-report-Leverage-in-the-Financial-Sector.htm"},{"name":"Federal Reserve — Financial Stability Reports","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.federalreserve.gov/publications/financial-stability-report.htm"},{"name":"U.S. Treasury — Interest Rates","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates"},{"name":"U.S. Bureau of Labor Statistics — CPI","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.bls.gov/cpi/"},{"name":"U.S. Bureau of Economic Analysis — PCE Price Index","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.bea.gov/data/personal-consumption-expenditures-price-index"},{"name":"SEC Investor.gov — Using EDGAR / Company Filings","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.investor.gov/introduction-investing/researching-managing-investments/researching-investments/using-edgar-research"},{"name":"SEC Investor.gov — Private Funds","use":"Linked glossary reference for official or authoritative definitions and related concepts.","url":"https://www.investor.gov/introduction-investing/investing-basics/investment-products/private-investment-funds"}],"alphaPlaybook":[{"step":"1. Start with variant perception","test":"What does the market believe, and exactly where are you different?","tools":"P/E, earnings yield, margins, revenue drivers, consensus estimates, management incentives.","alpha":"Alpha begins where your insight is different, material, and not already priced."},{"step":"2. Translate insight into valuation","test":"How many dollars per share is the insight worth?","tools":"DCF, multiples, scenario weights, margin of safety, real return.","alpha":"A story without valuation impact is commentary, not an investment thesis."},{"step":"3. Strip out beta and factor exposure","test":"Would this still look good after adjusting for market, style, sector, rates, and leverage?","tools":"CAPM, beta, factor review, Sharpe Ratio, information ratio.","alpha":"Do not pay active fees for beta wearing a costume."},{"step":"4. Attack the downside","test":"What breaks the thesis, and what is the permanent-loss case?","tools":"Expected credit loss, leverage ratio, liquidity stress, correlation stress, Black Swan thinking.","alpha":"Avoiding false alpha is as valuable as finding true alpha."},{"step":"5. Size and implement the trade","test":"How much can we own without destroying liquidity, cost, or risk budget?","tools":"Position sizing, bid-ask spread, turnover, market impact, tracking error.","alpha":"Good analysis still fails if implementation leaks the edge away."},{"step":"6. Monitor evidence, not ego","test":"What data would prove us wrong, and when will we change our mind?","tools":"Thesis dashboard, catalyst tracking, estimate revisions, risk flags, post-mortems.","alpha":"The best analysts compound learning as well as capital."}]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('portal-data').textContent);
+const state = { section:'dashboard', conceptFilter:'All', formulaFilter:'All', quiz:[], quizIndex:0, score:0, answered:false };
+const navItems = [
+  ['dashboard','Home','Start'],
+  ['concepts','Concepts',DATA.concepts.length],
+  ['formulas','Formulas',DATA.formulas.length],
+  ['books','Books',DATA.books.length],
+  ['glossary','Glossary',DATA.glossary.length],
+  ['quiz','Quiz','Test'],
+  ['alpha','Alpha Playbook','Use'],
+  ['sources','Sources','Proof']
+];
+
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const fmtMoney = n => isFinite(n) ? n.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:2}) : '—';
+const fmtPct = n => isFinite(n) ? n.toFixed(2)+'%' : '—';
+const fmtNum = n => isFinite(n) ? n.toLocaleString(undefined,{maximumFractionDigits:2}) : '—';
+const pct = n => Number(n)/100;
+function escapeHtml(str){ return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])); }
+function pill(text){ return `<span class="tag">${escapeHtml(text)}</span>`; }
+
+function initNav(){
+  const markup = navItems.map(([id,label,p])=>`<button data-nav="${id}" class="${id===state.section?'active':''}"><span>${label}</span><span class="pill">${p}</span></button>`).join('');
+  $('#sideNav').innerHTML = markup;
+  $('#mobileNav').innerHTML = navItems.map(([id,label])=>`<button data-nav="${id}" class="${id===state.section?'active':''}">${label}</button>`).join('');
+  $$('[data-nav]').forEach(b => b.addEventListener('click', () => showSection(b.dataset.nav)));
+}
+function showSection(id){
+  state.section = id;
+  $$('.section').forEach(s=>s.classList.toggle('active', s.id===id));
+  $$('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderDashboard(){
+  const levels = [...new Set(DATA.concepts.map(c=>c.level))];
+  const randomConcept = DATA.concepts[Math.floor(Math.random()*DATA.concepts.length)];
+  $('#dashboard').innerHTML = `
+    <div class="hero">
+      <div class="kicker">Investment learning portal</div>
+      <h2>Learn the concept. Run the number. Survive the market.</h2>
+      <p>A browser and mobile friendly knowledge base built from the finance reading collection. It converts book lessons into definitions, ELI10 explanations, worked formulas, analyst relevance, institutional risk thinking, and randomized tests.</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="showSection('concepts')">Start learning concepts</button>
+        <button class="btn" onclick="showSection('formulas')">Open formula calculators</button>
+        <button class="btn" onclick="startQuiz()">Take random quiz</button>
+      </div>
+    </div>
+    <div class="grid four" style="margin-top:18px">
+      <div class="card"><div class="kicker">Concepts</div><div class="kpi">${DATA.concepts.length}</div><p>Mapped to books, ELI10, why it matters, pitfalls, and professional relevance.</p></div>
+      <div class="card"><div class="kicker">Formulas</div><div class="kpi">${DATA.formulas.length}</div><p>Acronyms expanded, variables explained, live-market examples, before/after significance, and analyst alpha usage.</p></div>
+      <div class="card"><div class="kicker">Quiz bank</div><div class="kpi">${DATA.quiz.length}</div><p>Randomized questions with instant explanations.</p></div>
+      <div class="card"><div class="kicker">Glossary</div><div class="kpi">${DATA.glossary.length}</div><p>Searchable definitions for fast revision.</p></div>
+    </div>
+    <div class="grid two" style="margin-top:18px">
+      <div class="card">
+        <div class="kicker">Random concept</div>
+        <h3>${escapeHtml(randomConcept.title)}</h3>
+        <p>${escapeHtml(randomConcept.definition)}</p>
+        <div class="quote">${escapeHtml(randomConcept.eli10)}</div>
+        <button class="btn" onclick="openConcept('${randomConcept.id}')">Open concept</button>
+      </div>
+      <div class="card">
+        <div class="kicker">Learning paths</div>
+        <div class="grid">
+          <div class="path-step"><div class="num">1</div><div><b>Beginner foundation</b><p>Investment vs speculation, margin of safety, indexing, costs, compounding.</p></div></div>
+          <div class="path-step"><div class="num">2</div><div><b>Analyst layer</b><p>Valuation, portfolio construction, CAPM, alpha, Sharpe, expected loss.</p></div></div>
+          <div class="path-step"><div class="num">3</div><div><b>PM / institutional layer</b><p>Leverage, liquidity, credit cycles, structured products, counterparty chains, crisis governance.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="warning"><b>Blunt test:</b> knowing the quote is not enough. For every idea, force yourself to answer three things: what does it mean, how do I calculate or observe it, and when does it fail?</div>
+  `;
+}
+function renderConcepts(){
+  const levels = ['All',...new Set(DATA.concepts.map(c=>c.level))];
+  $('#concepts').innerHTML = `
+    <div class="hero"><div class="kicker">Concept library</div><h2>Concepts you must actually own</h2><p>Each card is deliberately structured: definition, ELI10, why it matters, how to use it, formula/example, pitfall, and professional relevance.</p></div>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <select class="select" id="conceptLevel">${levels.map(l=>`<option ${l===state.conceptFilter?'selected':''}>${l}</option>`).join('')}</select>
+        <input class="filter" id="conceptSearch" placeholder="Filter concepts...">
+      </div>
+      <div class="toolbar-right"><button class="btn" onclick="expandAllConcepts()">Expand all</button><button class="btn" onclick="collapseAllConcepts()">Collapse all</button></div>
+    </div>
+    <div id="conceptList" class="grid two"></div>
+  `;
+  $('#conceptLevel').addEventListener('change', e=>{state.conceptFilter=e.target.value; drawConceptCards();});
+  $('#conceptSearch').addEventListener('input', drawConceptCards);
+  drawConceptCards();
+}
+function drawConceptCards(){
+  const q = ($('#conceptSearch')?.value || '').toLowerCase();
+  const list = DATA.concepts.filter(c => (state.conceptFilter==='All'||c.level===state.conceptFilter) && 
+    [c.title,c.definition,c.eli10,c.why,c.how,c.formula,c.example,c.pitfall,c.relevance,c.books.join(' ')].join(' ').toLowerCase().includes(q));
+  $('#conceptList').innerHTML = list.map(c => `
+    <article class="card concept-card" data-concept-id="${c.id}">
+      <div class="kicker">${escapeHtml(c.level)}</div>
+      <h3>${escapeHtml(c.title)}</h3>
+      <div class="tags">${c.books.map(pill).join('')}</div>
+      <p>${escapeHtml(c.definition)}</p>
+      <div class="concept-body">
+        <div class="quote">“${escapeHtml(c.quote)}”</div>
+        <div class="detail-grid">
+          <div class="detail"><b>ELI10</b>${escapeHtml(c.eli10)}</div>
+          <div class="detail"><b>Why it matters</b>${escapeHtml(c.why)}</div>
+          <div class="detail"><b>How to use it</b>${escapeHtml(c.how)}</div>
+          <div class="detail"><b>Pitfall</b>${escapeHtml(c.pitfall)}</div>
+        </div>
+        <code class="formula">${escapeHtml(c.formula)}</code>
+        <div class="detail"><b>Worked example</b>${escapeHtml(c.example)}</div>
+        <div class="detail" style="margin-top:12px"><b>Professional relevance</b>${escapeHtml(c.relevance)}</div>
+      </div>
+    </article>
+  `).join('');
+  $$('.concept-card').forEach(card => card.addEventListener('click', e => {
+    if(e.target.closest('button,a,input,select')) return;
+    card.classList.toggle('open');
+  }));
+}
+function expandAllConcepts(){ $$('.concept-card').forEach(c=>c.classList.add('open')); }
+function collapseAllConcepts(){ $$('.concept-card').forEach(c=>c.classList.remove('open')); }
+function openConcept(id){
+  showSection('concepts');
+  setTimeout(()=>{
+    const card = document.querySelector(`[data-concept-id="${id}"]`);
+    if(card){card.classList.add('open'); card.scrollIntoView({behavior:'smooth',block:'center'});}
+  },80);
+}
+
+function renderFormulas(){
+  const cats = ['All',...new Set(DATA.formulas.map(f=>f.category))];
+  $('#formulas').innerHTML = `
+    <div class="hero"><div class="kicker">Calculation toolkit</div><h2>Do not just read formulas. Use them.</h2><p>These calculators use the cleaned-up formulas from the reading guide. Change the numbers to stress-test intuition.</p></div>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <select class="select" id="formulaCat">${cats.map(c=>`<option>${c}</option>`).join('')}</select>
+        <input class="filter" id="formulaSearch" placeholder="Search formulas...">
+      </div>
+    </div>
+    <div id="formulaList" class="grid two"></div>
+  `;
+  $('#formulaCat').addEventListener('change', drawFormulaCards);
+  $('#formulaSearch').addEventListener('input', drawFormulaCards);
+  drawFormulaCards();
+}
+function drawFormulaCards(){
+  const cat = $('#formulaCat')?.value || 'All';
+  const q = ($('#formulaSearch')?.value || '').toLowerCase();
+  const list = DATA.formulas.filter(f => (cat==='All'||f.category===cat) && [f.title,f.category,f.formula,f.explain,f.acronym,f.marketExample,f.alphaUse].join(' ').toLowerCase().includes(q));
+  $('#formulaList').innerHTML = list.map(f => `
+    <article class="card formula-card" data-formula="${f.id}">
+      <div class="kicker">${escapeHtml(f.category)}</div>
+      <h3>${escapeHtml(f.title)}</h3>
+      ${f.acronym ? `<div class="acronym-badge">${escapeHtml(f.acronym)}</div>` : ''}
+      <code class="formula">${escapeHtml(f.formula)}</code>
+      <p>${escapeHtml(f.explain)}</p>
+      ${f.variables ? `<div class="formula-meta"><div class="detail"><b>Formula variables</b><ul>${f.variables.map(v=>`<li>${escapeHtml(v)}</li>`).join('')}</ul></div></div>` : ''}
+      <div class="inputs">
+        ${f.inputs.map(([id,label,val])=>`<label>${escapeHtml(label)}<input type="number" step="any" data-input="${id}" value="${val}"></label>`).join('')}
+      </div>
+      <button class="btn primary" onclick="calcFormula('${f.id}')">Calculate</button>
+      <div class="result"><span>Result</span><strong data-result="${f.id}">${escapeHtml(f.result)}</strong></div>
+      <div class="formula-meta">
+        ${f.marketExample ? `<div class="market-note"><b>Market-based worked example</b><br>${escapeHtml(f.marketExample)}</div>` : ''}
+        ${f.beforeAfter ? `<div class="detail"><b>Before / after significance</b>${escapeHtml(f.beforeAfter)}</div>` : ''}
+        ${f.alphaUse ? `<div class="alpha-note"><b>How an analyst uses this to drive alpha</b><br>${escapeHtml(f.alphaUse)}</div>` : ''}
+      </div>
+    </article>
+  `).join('');
+}
+function getInputs(card){
+  const o = {};
+  card.querySelectorAll('[data-input]').forEach(i=>o[i.dataset.input]=Number(i.value));
+  return o;
+}
+function calcFormula(id){
+  const card = document.querySelector(`[data-formula="${id}"]`);
+  const i = getInputs(card);
+  let out = '—';
+  try{
+    switch(id){
+      case 'total-return': out = fmtPct(((i.end - i.begin + i.income)/i.begin)*100); break;
+      case 'cagr': out = fmtPct((Math.pow(i.end/i.begin,1/i.years)-1)*100); break;
+      case 'real-return': out = fmtPct(((1+pct(i.nominal))/(1+pct(i.inflation))-1)*100); break;
+      case 'pe': out = fmtNum(i.price/i.eps)+'x'; break;
+      case 'earnings-yield': out = fmtPct((i.eps/i.price)*100); break;
+      case 'margin-safety': out = fmtPct(((i.value-i.price)/i.value)*100); break;
+      case 'bond-price': {
+        const c = i.face*pct(i.couponRate); let pv=0;
+        for(let t=1;t<=i.years;t++){ pv += c/Math.pow(1+pct(i.yieldRate),t); }
+        pv += i.face/Math.pow(1+pct(i.yieldRate),i.years);
+        out = fmtMoney(pv); break;
+      }
+      case 'expected-loss': out = fmtMoney(i.ead*pct(i.pd)*pct(i.lgd)); break;
+      case 'leverage': {
+        const lev=i.assets/i.equity; const loss=(i.assets*pct(i.assetLoss))/i.equity*100;
+        out = `${fmtNum(lev)}x leverage; equity loss = ${fmtPct(loss)}`; break;
+      }
+      case 'portfolio-return': out = fmtPct(pct(i.wA)*i.rA + pct(i.wB)*i.rB); break;
+      case 'two-asset-vol': {
+        const wA=pct(i.wA), wB=pct(i.wB), vA=pct(i.volA), vB=pct(i.volB);
+        out = fmtPct(Math.sqrt(wA*wA*vA*vA + wB*wB*vB*vB + 2*wA*wB*vA*vB*i.corr)*100); break;
+      }
+      case 'capm': out = fmtPct(i.rf + i.beta*(i.market-i.rf)); break;
+      case 'alpha': { const exp = i.rf + i.beta*(i.market-i.rf); out = fmtPct(i.actual-exp); break; }
+      case 'sharpe': out = fmtNum((i.ret-i.rf)/i.vol); break;
+      case 'cost-drag': out = fmtMoney(i.assets*pct(i.fee)); break;
+      case 'bid-ask': { const mid=(i.bid+i.ask)/2; out = fmtPct(((i.ask-i.bid)/mid)*100); break; }
+      case 'cds': out = fmtMoney(i.notional*(1-pct(i.recovery)) - i.notional*pct(i.premium)*i.years); break;
+      case 'lbo': {
+        const entryEquity=i.entryEV-i.entryDebt, exitEquity=i.exitEV-i.exitDebt, multiple=exitEquity/entryEquity;
+        const irr=(Math.pow(multiple,1/i.years)-1)*100;
+        out = `${fmtNum(multiple)}x; IRR = ${fmtPct(irr)}`; break;
+      }
+      case 'collateral': out = fmtMoney(i.exposure*pct(i.new)-i.exposure*pct(i.old)); break;
+    }
+  } catch(e){ out = 'Check inputs'; }
+  card.querySelector(`[data-result="${id}"]`).textContent = out;
+}
+
+function renderBooks(){
+  const levels = ['All',...new Set(DATA.books.map(b=>b.level))];
+  $('#books').innerHTML = `
+    <div class="hero"><div class="kicker">Book map</div><h2>What each book is doing in the mental model</h2><p>This is not a bookshelf trophy list. Each book contributes a different risk lens.</p></div>
+    <div class="toolbar"><div class="toolbar-left"><select class="select" id="bookLevel">${levels.map(l=>`<option>${l}</option>`).join('')}</select><input class="filter" id="bookSearch" placeholder="Search books..."></div></div>
+    <div id="bookList" class="grid three"></div>
+  `;
+  $('#bookLevel').addEventListener('change', drawBooks);
+  $('#bookSearch').addEventListener('input', drawBooks);
+  drawBooks();
+}
+function drawBooks(){
+  const level=$('#bookLevel')?.value||'All', q=($('#bookSearch')?.value||'').toLowerCase();
+  const list = DATA.books.filter(b=>(level==='All'||b.level===level) && [b.title,b.author,b.focus,b.level].join(' ').toLowerCase().includes(q));
+  $('#bookList').innerHTML = list.map(b=>`
+    <article class="card">
+      <div class="kicker">${escapeHtml(b.level)}</div>
+      <h3>${escapeHtml(b.title)}</h3>
+      <p><b>${escapeHtml(b.author)}</b></p>
+      <p>${escapeHtml(b.focus)}</p>
+      <button class="btn" onclick="jumpBookConcepts('${escapeHtml(b.title).replace(/'/g,"\\'")}')">Show related concepts</button>
+    </article>
+  `).join('');
+}
+function jumpBookConcepts(title){
+  showSection('concepts');
+  setTimeout(()=>{ $('#conceptSearch').value=title; drawConceptCards(); },80);
+}
+
+function renderGlossary(){
+  const categories = ['All',...new Set(DATA.glossary.map(g=>g.category || 'Core Term'))].sort((a,b)=>a==='All'?-1:b==='All'?1:a.localeCompare(b));
+  $('#glossary').innerHTML = `
+    <div class="hero"><div class="kicker">Glossary</div><h2>Clickable definitions with source links</h2><p>Every acronym and key term now expands inline. Open a term to see the plain-English definition, deeper explanation, analyst relevance, acronym expansion where applicable, and an official or clearly-labelled authoritative source link.</p>
+      <div class="glossary-help">
+        <div class="mini"><b>Click any term</b><span>Definitions expand inline; no hunting through a wall of text.</span></div>
+        <div class="mini"><b>Source quality shown</b><span>Regulator, professional body, government data, or primary reading source is labelled.</span></div>
+        <div class="mini"><b>Use it in memos</b><span>The explanation tells you how the term can affect valuation, risk, or alpha.</span></div>
+      </div>
+    </div>
+    <div class="toolbar"><div class="toolbar-left"><input class="filter" id="glossSearch" placeholder="Search glossary, acronym, source, or explanation..."><select class="select category-filter" id="glossCategory">${categories.map(c=>`<option>${escapeHtml(c)}</option>`).join('')}</select></div><div class="toolbar-right"><button class="btn" onclick="randomGlossary()">Random term</button><button class="btn" onclick="expandAllGlossary(true)">Expand all</button><button class="btn" onclick="expandAllGlossary(false)">Collapse all</button></div></div>
+    <div id="randomTerm"></div>
+    <div id="glossList" class="glossary-list"></div>
+  `;
+  $('#glossSearch').addEventListener('input', drawGlossary);
+  $('#glossCategory').addEventListener('change', drawGlossary);
+  drawGlossary();
+}
+function drawGlossary(){
+  const q = ($('#glossSearch')?.value || '').toLowerCase();
+  const category = $('#glossCategory')?.value || 'All';
+  const list = DATA.glossary.filter(g=>{
+    const text = [g.term,g.definition,g.explanation,g.acronym,g.category,g.sourceName,g.sourceQuality].join(' ').toLowerCase();
+    return (category==='All' || (g.category||'Core Term')===category) && text.includes(q);
+  });
+  $('#glossList').innerHTML = list.map((g,i)=>renderTermCard(g,i)).join('') || `<div class="card"><h3>No matching glossary terms</h3><p>Try a broader search or clear the category filter.</p></div>`;
+}
+function renderTermCard(g,i){
+  const acronym = g.acronym ? `<span class="acronym-badge">${escapeHtml(g.acronym)}</span>` : '';
+  const source = g.sourceUrl ? `<a class="source-chip" href="${escapeHtml(g.sourceUrl)}" target="_blank" rel="noopener">Open source: ${escapeHtml(g.sourceName||'Reference')}</a>` : '';
+  return `<article class="card term">
+    <details id="term-${i}">
+      <summary>
+        <div class="term-title-row"><h3>${escapeHtml(g.term)}</h3><span class="term-chevron">›</span></div>
+        <div class="tags"><span class="tag">${escapeHtml(g.category || 'Core Term')}</span>${acronym}</div>
+        <p>${escapeHtml(g.definition)}</p>
+      </summary>
+      <div class="term-body">
+        <p><b>Expanded explanation:</b> ${escapeHtml(g.explanation || g.definition)}</p>
+        ${g.acronym ? `<p><b>Acronym / symbol:</b> ${escapeHtml(g.acronym)}</p>` : ''}
+        <p><b>Analyst use:</b> Define this precisely in a memo, then connect it to valuation, risk, position sizing, implementation cost, or evidence that the market is mispricing something.</p>
+        <span class="source-quality">${escapeHtml(g.sourceQuality || 'Reference')}</span><br>${source}
+      </div>
+    </details>
+  </article>`;
+}
+function expandAllGlossary(open){
+  document.querySelectorAll('#glossList details').forEach(d=>d.open=open);
+}
+function randomGlossary(){
+  const g = DATA.glossary[Math.floor(Math.random()*DATA.glossary.length)];
+  $('#randomTerm').innerHTML = `<div class="card" style="margin-bottom:14px"><div class="kicker">Random term</div><h3>${escapeHtml(g.term)}</h3><p>${escapeHtml(g.definition)}</p><p><b>Why it matters:</b> ${escapeHtml(g.explanation || g.definition)}</p><a class="source-chip" href="${escapeHtml(g.sourceUrl || '#sources')}" target="_blank" rel="noopener">Open source: ${escapeHtml(g.sourceName || 'Reference')}</a></div>`;
+}
+
+function renderQuiz(){
+  $('#quiz').innerHTML = `
+    <div class="hero quiz-shell"><div class="kicker">Randomized test</div><h2>Test whether the ideas stuck</h2><p>Each quiz pulls 10 random questions from the bank. The explanation matters more than the score.</p><div class="hero-actions"><button class="btn primary" onclick="startQuiz()">Start 10-question quiz</button><button class="btn" onclick="startQuiz(20)">Hard mode: 20 questions</button></div></div>
+    <div id="quizArea" class="quiz-shell" style="margin-top:18px"></div>
+  `;
+}
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+function startQuiz(n=10){
+  showSection('quiz');
+  state.quiz = shuffle(DATA.quiz).slice(0, Math.min(n, DATA.quiz.length));
+  state.quizIndex = 0; state.score = 0; state.answered=false;
+  setTimeout(drawQuizQuestion, 60);
+}
+function drawQuizQuestion(){
+  const area = $('#quizArea');
+  if(!state.quiz.length){ area.innerHTML = '<div class="card">Start a quiz above.</div>'; return; }
+  if(state.quizIndex >= state.quiz.length){
+    const pctScore = Math.round((state.score/state.quiz.length)*100);
+    const verdict = pctScore >= 85 ? 'Strong. Now explain each miss without notes.' : pctScore >= 65 ? 'Decent, but not bulletproof. Revisit weak categories.' : 'Not good enough yet. Go back to concepts and formulas.';
+    localStorage.setItem('ikb_last_score', `${state.score}/${state.quiz.length}`);
+    area.innerHTML = `<div class="card"><div class="kicker">Result</div><h3>${state.score}/${state.quiz.length} — ${pctScore}%</h3><p>${verdict}</p><button class="btn primary" onclick="startQuiz(${state.quiz.length})">Retake randomized quiz</button><button class="btn" onclick="showSection('concepts')">Review concepts</button></div>`;
+    return;
+  }
+  const q = state.quiz[state.quizIndex];
+  const progress = (state.quizIndex/state.quiz.length)*100;
+  area.innerHTML = `
+    <div class="card">
+      <div class="kicker">${escapeHtml(q.category)} · Question ${state.quizIndex+1} of ${state.quiz.length}</div>
+      <div class="progressbar"><div style="width:${progress}%"></div></div>
+      <h3>${escapeHtml(q.q)}</h3>
+      <div id="answers">${q.a.map((ans,idx)=>`<button class="answer" data-idx="${idx}">${escapeHtml(ans)}</button>`).join('')}</div>
+      <div class="feedback" id="feedback"></div>
+      <div style="margin-top:14px"><button class="btn primary hidden" id="nextQ">Next question</button></div>
+    </div>
+  `;
+  $$('.answer').forEach(btn=>btn.addEventListener('click',()=>answerQuestion(Number(btn.dataset.idx))));
+  $('#nextQ').addEventListener('click',()=>{state.quizIndex++; state.answered=false; drawQuizQuestion();});
+}
+function answerQuestion(idx){
+  if(state.answered) return;
+  state.answered=true;
+  const q=state.quiz[state.quizIndex];
+  if(idx===q.correct) state.score++;
+  $$('.answer').forEach((b,i)=>{
+    if(i===q.correct) b.classList.add('correct');
+    if(i===idx && i!==q.correct) b.classList.add('wrong');
+    b.disabled=true;
+  });
+  $('#feedback').innerHTML = `<b>${idx===q.correct?'Correct':'Wrong'}</b><p>${escapeHtml(q.explain)}</p>`;
+  $('#feedback').classList.add('show');
+  $('#nextQ').classList.remove('hidden');
+}
+
+function renderAlpha(){
+  $('#alpha').innerHTML = `
+    <div class="hero"><div class="kicker">Analyst alpha playbook</div><h2>Turn knowledge into investable edge</h2><p>Reading books and knowing formulas does not create alpha. Alpha comes when you convert a differentiated view into valuation, risk adjustment, position sizing, and disciplined review.</p></div>
+    <div class="warning"><b>Ruthless standard:</b> if your thesis cannot explain what the market is missing, how much it is worth, what can break it, and why the portfolio should own it now, it is not an investment case. It is a vibe.</div>
+    <div class="grid two" style="margin-top:18px">
+      ${DATA.alphaPlaybook.map((s,idx)=>`<article class="card playbook-step"><div class="num">${idx+1}</div><div><h3>${escapeHtml(s.step)}</h3><p><b>Test:</b> ${escapeHtml(s.test)}</p><p><b>Tools:</b> ${escapeHtml(s.tools)}</p><p><b>Alpha link:</b> ${escapeHtml(s.alpha)}</p></div></article>`).join('')}
+    </div>
+    <div class="card" style="margin-top:18px"><div class="kicker">Investment memo checklist</div><h3>Minimum viable analyst output</h3><p>Business quality, security description, variant perception, valuation bridge, downside case, catalyst/timeline, portfolio fit, liquidity/implementation cost, sizing recommendation, and disconfirming evidence. Anything less is not ready for capital.</p></div>
+  `;
+}
+
+function renderSources(){
+  $('#sources').innerHTML = `
+    <div class="hero"><div class="kicker">Sources and validation</div><h2>Do not trust a portal with no evidence trail</h2><p>The portal is based on the uploaded study guide, then cross-checked against reputable investor education and finance references.</p></div>
+    <div class="warning"><b>Quote discipline:</b> only short anchor quotes are used. This portal does not reproduce book chapters or long copyrighted excerpts.</div>
+    <div class="source-list">
+      ${DATA.sources.map(s=>`<article class="card"><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.use)}</p>${s.url.startsWith('http')?`<p><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.url)}</a></p>`:`<p>${escapeHtml(s.url)}</p>`}</article>`).join('')}
+    </div>
+  `;
+}
+
+function globalSearch(){
+  const q = $('#globalSearch').value.trim();
+  if(!q) return;
+  showSection('concepts');
+  setTimeout(()=>{ $('#conceptSearch').value=q; drawConceptCards(); },80);
+}
+$('#globalSearch').addEventListener('keydown', e=>{if(e.key==='Enter') globalSearch();});
+
+function renderAll(){
+  initNav();
+  renderDashboard();
+  renderConcepts();
+  renderFormulas();
+  renderBooks();
+  renderGlossary();
+  renderQuiz();
+  renderAlpha();
+  renderSources();
+}
+renderAll();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./service-worker.js').catch(function (err) {
+      console.warn('Service worker registration failed:', err);
+    });
+  });
+}
+</script>
+</body>
+</html>

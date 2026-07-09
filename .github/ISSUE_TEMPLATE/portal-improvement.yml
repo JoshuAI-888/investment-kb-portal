@@ -1,0 +1,25 @@
+name: Portal improvement
+description: Suggest a change to the investment knowledge portal
+title: "[Portal]: "
+labels: ["portal", "content"]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Describe the improvement or issue.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why does it matter?
+      description: Explain the learning, analyst, or usability impact.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Acronyms are expanded if applicable
+        - label: Glossary impact considered
+        - label: Source/definition impact considered
